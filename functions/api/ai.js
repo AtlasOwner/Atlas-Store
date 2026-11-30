@@ -21,7 +21,7 @@ export async function onRequestPost(context) {
   const { request, env } = context;
 
   // Используем отдельный токен для AI-бота, если он задан, иначе основной TELEGRAM_BOT_TOKEN
-  const botToken = env.AI_TELEGRAM_BOT_TOKEN || env.TELEGRAM_BOT_TOKEN;
+  const botToken = env.ATLAS_AI_BOT_TOKEN;
 
   if (!botToken || !env.OWNER_TELEGRAM_ID || !env.GEMINI_API_KEY || !env.GITHUB_TOKEN) {
     return new Response("Missing required environment variables", { status: 500 });
