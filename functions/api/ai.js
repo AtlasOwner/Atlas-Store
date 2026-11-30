@@ -8,7 +8,7 @@ const REPO_OWNER = "AtlasOwner";
 const REPO_NAME = "Atlas-Store";
 const BASE_BRANCH = "main";
 const ALLOWED_FILES = ["index.html"]; // Белый список файлов, доступных ИИ для чтения и правки
-const GEMINI_MODEL = "gemini-2.5-pro"; // Оптимально для анализа и генерации HTML/CSS/JS
+const GEMINI_MODEL = "gemini-4-neon"; // Оптимально для анализа и генерации HTML/CSS/JS
 
 export async function onRequestGet() {
   return new Response(
