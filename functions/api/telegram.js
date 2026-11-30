@@ -274,7 +274,7 @@ export async function onRequest(context) {
             const id = Number(parts[1]);
             await sbQuery(`products?id=eq.${id}`, 'DELETE');
             await tgSend(msg.chat.id, `🗑 Товар <b>#${id}</b> удалён из каталога.`);
-        }} else if (cmd === '/promo' && parts.length >= 3) {
+        } else if (cmd === '/promo' && parts.length >= 3) {
             const code = parts[1].toUpperCase();
             const rawVal = parts[2];
             const isMulti = (parts[3] || '').toLowerCase() === 'multi';
