@@ -2,10 +2,52 @@ export async function onRequestPost(context) {
     const { request, env } = context;
 
     try {
-        const order = await request.json();
+        const payload = await request.json();
         const BOT_TOKEN = env.TELEGRAM_BOT_TOKEN;
         const OWNER_ID = env.OWNER_TELEGRAM_ID;
 
+        // 1. Уведомление о новом отзыве на проверку
+        if (payload.type === 'new_review') {
+            const stars = '⭐'.repeat(Math.min(5, Math.max(1, Number(payload.rating || 5))));
+            const text =
+                `📝 <b>НОВЫЙ ОТЗЫВ НА ПРОВЕРКУ #${payload.review_id || ''}</b>\n\n` +
+                `👤 <b>Автор:</b> ${payload.author_name}\n` +
+                `🛍 <b>Товар:</b> ${payload.product_title}\n` +
+                `🌟 <b>Оценка:</b> ${stars}\n` +
+                `💬 <b>Текст:</b> «${payload.review_text}»\n\n` +
+                `📌 Статус: <b>⏳ На модерации</b>`;
+
+            const keyboard = payload.review_id ? {
+                inline_keyboard: [
+                    [
+                        { text: '✅ Одобрить на сайт', callback_data: `rev:${payload.review_id}:approve` },
+                        { text: '❌ Отклонить', callback_data: `rev:${payload.review_id}:reject` }
+                    ],
+                    [
+                        { text: '✏️ Как изменить текст', callback_data: `rev:${payload.review_id}:edithelp` }
+                    ]
+                ]
+            } : undefined;
+
+            await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: OWNER_ID,
+                    text,
+                    parse_mode: 'HTML',
+                    reply_markup: keyboard
+                })
+            });
+
+            return new Response(JSON.stringify({ ok: true }), {
+                status: 200,
+                headers: { 'Content-Type': 'application/json' }
+            });
+        }
+
+        // 2. Уведомление о новом заказе
+        const order = payload;
         const itemsStr = (order.items || [])
             .map(i => `• ${i.title} (${i.size}) × ${i.qty}`)
             .join('\n');
