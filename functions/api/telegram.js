@@ -125,6 +125,43 @@ export async function onRequest(context) {
             if (cb.from.id !== OWNER_ID) return new Response('OK', { status: 200 });
 
             const [, orderNumber, newStatus] = cb.data.split(':');
+            if (cb.data.startsWith('rev:')) {
+                const [, reviewId, action] = cb.data.split(':');
+                const idNum = Number(reviewId);
+
+                if (action === 'edithelp') {
+                    await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/answerCallbackQuery`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ callback_query_id: cb.id, text: 'Отправь /editreview' })
+                    });
+                    await tgSend(
+                        cb.message.chat.id,
+                        `✏️ Чтобы изменить текст отзыва <b>#${idNum}</b> и опубликовать его на сайт, отправь:\n<code>/editreview ${idNum} Исправленный текст отзыва</code>`
+                    );
+                    return new Response('OK', { status: 200 });
+                }
+
+                const newRevStatus = action === 'approve' ? 'approved' : 'rejected';
+                const updatedRev = await sbQuery(`reviews?id=eq.${idNum}`, 'PATCH', { status: newRevStatus });
+                await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/answerCallbackQuery`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        callback_query_id: cb.id,
+                        text: newRevStatus === 'approved' ? 'Опубликовано на сайте!' : 'Отзыв отклонён'
+                    })
+                });
+                if (updatedRev.length) {
+                    const r = updatedRev[0];
+                    await tgEdit(
+                        cb.message.chat.id,
+                        cb.message.message_id,
+                        `📝 <b>ОТЗЫВ #${r.id}</b>\n👤 ${r.author_name} (${r.product_title})\n💬 «${r.review_text}»\n\n📌 Статус: <b>${newRevStatus === 'approved' ? '✅ Опубликован на сайте' : '❌ Отклонён'}</b>`
+                    );
+                }
+                return new Response('OK', { status: 200 });
+            }
             const existingOrders = await sbQuery(`orders?order_number=eq.${encodeURIComponent(orderNumber)}`);
             const currentOrder = existingOrders[0];
 
