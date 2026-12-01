@@ -231,6 +231,37 @@ export async function onRequest(context) {
                 `<code>/stats</code> — статистика выручки`
             );
         } else if (cmd === '/list') {
+            } else if (cmd === '/editreview' && parts.length >= 3) {
+            const idNum = Number(parts[1]);
+            const newText = text.replace(/^\/editreview\s+\d+\s*/i, '').trim();
+            const updatedRev = await sbQuery(`reviews?id=eq.${idNum}`, 'PATCH', {
+                review_text: newText,
+                status: 'approved'
+            });
+            if (updatedRev.length) {
+                await tgSend(msg.chat.id, `✅ Отзыв <b>#${idNum}</b> изменён и опубликован:\n«${newText}»`);
+            } else {
+                await tgSend(msg.chat.id, `❌ Отзыв <b>#${idNum}</b> не найден.`);
+            }
+
+        } else if (cmd === '/status' && parts.length >= 3) {
+            const id = Number(parts[1]);
+            const mode = parts[2].toLowerCase();
+            const isStock = mode === 'instock' || mode === 'stock' || mode === '1';
+            const status = isStock ? 'in-stock' : 'in-transit';
+            const label = isStock ? 'В наличии' : 'В пути';
+            await sbQuery(`products?id=eq.${id}`, 'PATCH', {
+                status,
+                status_label: label,
+                badge: label
+            });
+            await tgSend(msg.chat.id, `✅ Товар <b>#${id}</b> теперь: <b>${label}</b>`);
+
+        } else if (cmd === '/badge' && parts.length >= 3) {
+            const id = Number(parts[1]);
+            const badgeText = text.replace(/^\/badge\s+\d+\s*/i, '').trim();
+            await sbQuery(`products?id=eq.${id}`, 'PATCH', { badge: badgeText });
+            await tgSend(msg.chat.id, `🏷 Плашки товара <b>#${id}</b> обновлены: <b>${badgeText}</b>`);
             const products = await sbQuery('products?select=id,title,price,max_qty,status_label&order=id.asc');
             const listText = products
                 .map(p => `<b>#${p.id}</b> ${p.title} — <b>${p.price} ₸</b> (${p.max_qty} шт., ${p.status_label})`)
