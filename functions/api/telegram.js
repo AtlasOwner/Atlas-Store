@@ -1,15 +1,17 @@
 /**
- * ATLAS STORE — Cloudflare Pages Function: /api/telegram
+ * ATLAS STORE — Cloudflare Pages Function: /api/telegram (Работает БЕЗ KV!)
  * 1. POST /api/telegram — Webhook для Telegram-бота:
  *    - /status ATL-XXXX Сборка заказа (и любые свои статусы)
  *    - /cancel ATL-XXXX Причина отмены
  *    - /info ATL-XXXX
  *    - Нажатия inline-кнопок (📦 Сборка, 🛵 В пути, ✅ Выдан, ❌ Отменить заказ)
- * 2. GET /api/telegram?code=ATL-XXXX — Отдаёт актуальный статус заказа на сайт.
+ * 2. GET /api/telegram?code=ATL-XXXX — Отдаёт актуальный статус заказа на сайт (из памяти + кэша Cloudflare Edge).
  */
 
 const BOT_TOKEN = "9011948412:AAETNNjXkyeN-3CkCZrjnQ0aM8rN4-LYx3A";
 const ADMIN_CHAT_ID = "7873590340";
+
+const MEMORY_STATUSES = globalThis.__ATLAS_MEMORY_STATUSES || (globalThis.__ATLAS_MEMORY_STATUSES = new Map());
 
 const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -54,18 +56,10 @@ async function callTg(token, method, payload) {
   return res.json();
 }
 
-async function saveOrderStatus(env, orderCode, stage, label, cancelled = false) {
+// Сохраняем статус в память + Cloudflare Edge Cache (работает бесплатно без KV!)
+async function saveOrderStatus(origin, orderCode, stage, label, cancelled = false) {
   const cleanCode = orderCode.toUpperCase();
-  let existing = {};
-  if (env.ATLAS_ORDERS) {
-    try {
-      const raw = await env.ATLAS_ORDERS.get(`order:${cleanCode}`);
-      if (raw) existing = JSON.parse(raw);
-    } catch (_) {}
-  }
-
   const record = {
-    ...existing,
     code: cleanCode,
     stage,
     label,
@@ -73,12 +67,41 @@ async function saveOrderStatus(env, orderCode, stage, label, cancelled = false) 
     updatedAt: nowAqtobe()
   };
 
-  if (env.ATLAS_ORDERS) {
-    await env.ATLAS_ORDERS.put(`order:${cleanCode}`, JSON.stringify(record), {
-      expirationTtl: 60 * 60 * 24 * 30
-    });
-  }
+  MEMORY_STATUSES.set(cleanCode, record);
+
+  try {
+    const cache = caches.default;
+    const cacheKey = new Request(`${origin}/__atlas_order_cache/${cleanCode}`);
+    await cache.put(
+      cacheKey,
+      new Response(JSON.stringify(record), {
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "public, max-age=2592000"
+        }
+      })
+    );
+  } catch (_) {}
+
   return record;
+}
+
+async function getOrderStatus(origin, orderCode) {
+  const cleanCode = orderCode.toUpperCase();
+  if (MEMORY_STATUSES.has(cleanCode)) {
+    return MEMORY_STATUSES.get(cleanCode);
+  }
+  try {
+    const cache = caches.default;
+    const cacheKey = new Request(`${origin}/__atlas_order_cache/${cleanCode}`);
+    const cached = await cache.match(cacheKey);
+    if (cached) {
+      const parsed = await cached.json();
+      MEMORY_STATUSES.set(cleanCode, parsed);
+      return parsed;
+    }
+  } catch (_) {}
+  return null;
 }
 
 export async function onRequestOptions() {
@@ -90,7 +113,7 @@ export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const code = (url.searchParams.get("code") || "").trim().toUpperCase().replace(/^#/, "");
 
-  // Удобная одноразовая привязка Webhook через ?setupWebhook=1
+  // Одноразовая привязка Webhook через ?setupWebhook=1
   if (url.searchParams.get("setupWebhook") === "1") {
     const token = env.TG_BOT_TOKEN || BOT_TOKEN;
     const webhookUrl = `${url.origin}/api/telegram`;
@@ -110,22 +133,15 @@ export async function onRequestGet({ request, env }) {
     });
   }
 
-  if (env.ATLAS_ORDERS) {
-    const raw = await env.ATLAS_ORDERS.get(`order:${code}`);
-    if (raw) {
-      return new Response(JSON.stringify({ ok: true, status: JSON.parse(raw) }), {
-        headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
-      });
-    }
-  }
-
-  return new Response(JSON.stringify({ ok: true, status: null }), {
-    headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+  const status = await getOrderStatus(url.origin, code);
+  return new Response(JSON.stringify({ ok: true, status }), {
+    headers: { ...CORS_HEADERS, "Content-Type": "application/json", "Cache-Control": "no-store" }
   });
 }
 
 // POST /api/telegram — обработка команд и кнопок в Telegram
 export async function onRequestPost({ request, env }) {
+  const url = new URL(request.url);
   const token = env.TG_BOT_TOKEN || BOT_TOKEN;
   const adminChatId = String(env.TG_CHAT_ID || ADMIN_CHAT_ID);
 
@@ -150,7 +166,7 @@ export async function onRequestPost({ request, env }) {
         const [, orderCode, stageStr, label] = data.split("|");
         const stage = Number(stageStr);
         const cancelled = stage === -1;
-        const rec = await saveOrderStatus(env, orderCode, stage, label, cancelled);
+        const rec = await saveOrderStatus(url.origin, orderCode, stage, label, cancelled);
 
         const banner = `\n\n${cancelled ? "🔴" : "🟢"} Актуальный статус: ${rec.label} (${rec.updatedAt})`;
         const origText = String(call.message?.text || "")
@@ -220,7 +236,7 @@ export async function onRequestPost({ request, env }) {
           stage = 3;
         }
 
-        const rec = await saveOrderStatus(env, orderCode, stage, customLabel, cancelled);
+        const rec = await saveOrderStatus(url.origin, orderCode, stage, customLabel, cancelled);
         await callTg(token, "sendMessage", {
           chat_id: chatId,
           parse_mode: "HTML",
@@ -236,7 +252,7 @@ export async function onRequestPost({ request, env }) {
         const orderCode = cancelMatch[1].toUpperCase();
         const reason = (cancelMatch[2] || "Заказ отменён").trim();
         const label = cancelMatch[2] ? `Отменён: ${reason}` : "Заказ отменён";
-        const rec = await saveOrderStatus(env, orderCode, -1, label, true);
+        const rec = await saveOrderStatus(url.origin, orderCode, -1, label, true);
 
         await callTg(token, "sendMessage", {
           chat_id: chatId,
@@ -250,17 +266,13 @@ export async function onRequestPost({ request, env }) {
       const infoMatch = text.match(/^\/info(?:@\w+)?\s+#?(ATL-\d+)$/i);
       if (infoMatch) {
         const orderCode = infoMatch[1].toUpperCase();
-        let rec = null;
-        if (env.ATLAS_ORDERS) {
-          const raw = await env.ATLAS_ORDERS.get(`order:${orderCode}`);
-          if (raw) rec = JSON.parse(raw);
-        }
+        const rec = await getOrderStatus(url.origin, orderCode);
 
         if (!rec) {
           await callTg(token, "sendMessage", {
             chat_id: chatId,
             parse_mode: "HTML",
-            text: `ℹ️ По заказу <b>#${orderCode}</b> статус ещё не менялся (базовый: Принят в обработку).`,
+            text: `ℹ️ По заказу <b>#${orderCode}</b> статус ещё не менялся (базовый: Заказ оформлен).`,
             reply_markup: buildOrderKeyboard(orderCode)
           });
         } else {
