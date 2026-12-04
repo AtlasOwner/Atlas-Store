@@ -1,105 +1,89 @@
-export async function onRequestPost(context) {
-    const { request, env } = context;
+/**
+ * ATLAS STORE — Cloudflare Pages Function: /api/notify
+ * Принимает заказ с сайта, сохраняет его начальный статус (если подключён KV ATLAS_ORDERS)
+ * и отправляет уведомление в Telegram-бот с inline-кнопками управления + красной кнопкой отмены.
+ */
 
-    try {
-        const payload = await request.json();
-        const BOT_TOKEN = env.TELEGRAM_BOT_TOKEN;
-        const OWNER_ID = env.OWNER_TELEGRAM_ID;
+const BOT_TOKEN = "9011948412:AAETNNjXkyeN-3CkCZrjnQ0aM8rN4-LYx3A";
+const ADMIN_CHAT_ID = "7873590340";
 
-        // 1. Уведомление о новом отзыве на проверку
-        if (payload.type === 'new_review') {
-            const stars = '⭐'.repeat(Math.min(5, Math.max(1, Number(payload.rating || 5))));
-            const text =
-                `📝 <b>НОВЫЙ ОТЗЫВ НА ПРОВЕРКУ #${payload.review_id || ''}</b>\n\n` +
-                `👤 <b>Автор:</b> ${payload.author_name}\n` +
-                `🛍 <b>Товар:</b> ${payload.product_title}\n` +
-                `🌟 <b>Оценка:</b> ${stars}\n` +
-                `💬 <b>Текст:</b> «${payload.review_text}»\n\n` +
-                `📌 Статус: <b>⏳ На модерации</b>`;
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type"
+};
 
-            const keyboard = payload.review_id ? {
-                inline_keyboard: [
-                    [
-                        { text: '✅ Одобрить на сайт', callback_data: `rev:${payload.review_id}:approve` },
-                        { text: '❌ Отклонить', callback_data: `rev:${payload.review_id}:reject` }
-                    ],
-                    [
-                        { text: '✏️ Как изменить текст', callback_data: `rev:${payload.review_id}:edithelp` }
-                    ]
-                ]
-            } : undefined;
+export async function onRequestOptions() {
+  return new Response(null, { status: 204, headers: CORS_HEADERS });
+}
 
-            await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    chat_id: OWNER_ID,
-                    text,
-                    parse_mode: 'HTML',
-                    reply_markup: keyboard
-                })
-            });
+export async function onRequestPost({ request, env }) {
+  try {
+    const body = await request.json();
+    const token = env.TG_BOT_TOKEN || BOT_TOKEN;
+    const chatId = env.TG_CHAT_ID || ADMIN_CHAT_ID;
 
-            return new Response(JSON.stringify({ ok: true }), {
-                status: 200,
-                headers: { 'Content-Type': 'application/json' }
-            });
-        }
+    const orderCode = String(body.orderCode || "").trim().toUpperCase();
+    const messageText = String(body.text || "").trim();
 
-        // 2. Уведомление о новом заказе
-        const order = payload;
-        const itemsStr = (order.items || [])
-            .map(i => `• ${i.title} (${i.size}) × ${i.qty}`)
-            .join('\n');
-
-        const addr = order.delivery_address || 'Самовывоз';
-        const gisLink = addr !== 'Самовывоз'
-            ? `\n🗺 <a href="https://2gis.kz/aktobe/search/${encodeURIComponent('Актобе ' + addr)}">Открыть адрес в 2GIS</a>`
-            : '';
-
-        const text =
-            `🔥 <b>НОВЫЙ ЗАКАЗ ${order.order_number}</b>\n\n` +
-            `👤 <b>Клиент:</b> ${order.customer_name} (${order.customer_phone})\n` +
-            `🚚 <b>Доставка:</b> ${addr}${gisLink}\n` +
-            `📦 <b>Состав:</b>\n${itemsStr}\n` +
-            (order.promo_code ? `🎟 <b>Промокод:</b> ${order.promo_code} (-${order.discount_amount} ₸)\n` : '') +
-            `💰 <b>Итого:</b> ${order.grand_total} ₸ (${order.payment_method})\n` +
-            (order.comment ? `💬 <b>Комментарий:</b> ${order.comment}\n` : '') +
-            `\n📌 Статус: <b>⏳ Ожидание оплаты</b>`;
-
-        const keyboard = {
-            inline_keyboard: [
-                [
-                    { text: '⏳ Ожидание оплаты', callback_data: `st:${order.order_number}:awaiting_payment` },
-                    { text: '✅ Оплачен / Сборка', callback_data: `st:${order.order_number}:paid` }
-                ],
-                [
-                    { text: '🚗 Выехал / В пути', callback_data: `st:${order.order_number}:in_transit` },
-                    { text: '🏁 Приехали', callback_data: `st:${order.order_number}:delivered` }
-                ],
-                [
-                    { text: '❌ Отменить заказ (вернуть товар)', callback_data: `st:${order.order_number}:cancelled` }
-                ]
-            ]
-        };
-
-        await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                chat_id: OWNER_ID,
-                text,
-                parse_mode: 'HTML',
-                disable_web_page_preview: true,
-                reply_markup: keyboard
-            })
-        });
-
-        return new Response(JSON.stringify({ ok: true }), {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' }
-        });
-    } catch (e) {
-        return new Response(JSON.stringify({ ok: false }), { status: 500 });
+    if (!messageText) {
+      return new Response(JSON.stringify({ ok: false, error: "Empty message" }), {
+        status: 400,
+        headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+      });
     }
+
+    // Сохраняем начальный статус в Cloudflare KV (если привязан биндинг ATLAS_ORDERS)
+    if (orderCode && env.ATLAS_ORDERS) {
+      const initialRecord = {
+        code: orderCode,
+        stage: 1,
+        label: "Принят в обработку • Передан менеджеру",
+        cancelled: false,
+        orderData: body.orderData || null,
+        updatedAt: new Date().toLocaleString("ru-RU", { timeZone: "Asia/Aqtobe" })
+      };
+      await env.ATLAS_ORDERS.put(`order:${orderCode}`, JSON.stringify(initialRecord), {
+        expirationTtl: 60 * 60 * 24 * 30 // 30 дней
+      });
+    }
+
+    const replyMarkup = orderCode
+      ? {
+          inline_keyboard: [
+            [
+              { text: "📦 Сборка заказа", callback_data: `st|${orderCode}|2|Сборка заказа на складе` },
+              { text: "🛵 В пути", callback_data: `st|${orderCode}|3|Заказ в пути по Актобе` }
+            ],
+            [
+              { text: "✅ Выдан / Доставлен", callback_data: `st|${orderCode}|4|Заказ успешно вручён` }
+            ],
+            [
+              { text: "❌ Отменить заказ", callback_data: `st|${orderCode}|-1|Заказ отменён`, style: "danger" }
+            ]
+          ]
+        }
+      : undefined;
+
+    const tgRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: messageText,
+        ...(replyMarkup ? { reply_markup: replyMarkup } : {})
+      })
+    });
+
+    const tgData = await tgRes.json();
+    return new Response(JSON.stringify({ ok: tgData.ok, result: tgData.result || null }), {
+      status: tgData.ok ? 200 : 502,
+      headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+    });
+  } catch (err) {
+    return new Response(JSON.stringify({ ok: false, error: err.message }), {
+      status: 500,
+      headers: { ...CORS_HEADERS, "Content-Type": "application/json" }
+    });
+  }
 }
