@@ -248,6 +248,72 @@
             animation: subtleNumberPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
+        /* Animated Luxury Order Checkmark */
+        @keyframes checkCircleDraw {
+            0% { stroke-dashoffset: 226; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes checkTickDraw {
+            0% { stroke-dashoffset: 64; }
+            100% { stroke-dashoffset: 0; }
+        }
+        @keyframes checkHaloPulse {
+            0% { transform: scale(0.86); opacity: 0; }
+            50% { opacity: 0.35; }
+            100% { transform: scale(1.22); opacity: 0; }
+        }
+        .success-ring-stroke {
+            stroke-dasharray: 226;
+            stroke-dashoffset: 226;
+        }
+        .modal-backdrop-anim.is-open .success-ring-stroke {
+            animation: checkCircleDraw 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+        }
+        .success-tick-stroke {
+            stroke-dasharray: 64;
+            stroke-dashoffset: 64;
+        }
+        .modal-backdrop-anim.is-open .success-tick-stroke {
+            animation: checkTickDraw 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
+        }
+        .success-halo {
+            opacity: 0;
+        }
+        .modal-backdrop-anim.is-open .success-halo {
+            animation: checkHaloPulse 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.45s forwards;
+        }
+        .success-step-item {
+            opacity: 0;
+            transform: translate3d(0, 12px, 0);
+            transition: opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1), transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop-anim.is-open .success-step-item {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        .modal-backdrop-anim.is-open .success-step-1 { transition-delay: 0.35s; }
+        .modal-backdrop-anim.is-open .success-step-2 { transition-delay: 0.48s; }
+        .modal-backdrop-anim.is-open .success-step-3 { transition-delay: 0.60s; }
+        .modal-backdrop-anim.is-open .success-step-4 { transition-delay: 0.72s; }
+
+        /* Fullscreen Order Tracking Timeline Animation */
+        @keyframes timelinePulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.45); }
+            50% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+        }
+        .track-node-active {
+            animation: timelinePulseGlow 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+        }
+        .track-stage-card {
+            opacity: 0;
+            transform: translate3d(0, 14px, 0);
+            transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop-anim.is-open .track-stage-card {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
         /* Tactile Button & Icon Micro-interactions */
         .btn-tactile {
             touch-action: manipulation;
@@ -269,6 +335,28 @@
             .btn-tactile:hover i.icon-shift {
                 transform: translate3d(2px, 2px, 0);
             }
+        }
+
+        /* Floating Bottom Checkout Dock */
+        .floating-cart-dock {
+            transform: translate3d(-50%, 140%, 0);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+            bottom: max(1rem, var(--sab));
+        }
+        .floating-cart-dock.is-visible {
+            transform: translate3d(-50%, 0, 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+        @keyframes dockBump {
+            0% { transform: translate3d(-50%, 0, 0) scale(1); }
+            40% { transform: translate3d(-50%, -4px, 0) scale(1.025); }
+            100% { transform: translate3d(-50%, 0, 0) scale(1); }
+        }
+        .floating-cart-dock.is-bumped {
+            animation: dockBump 0.42s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         /* Prevent iOS Safari input auto-zoom */
@@ -690,8 +778,13 @@
                     <div class="space-y-3">
                         <input id="customer-name" type="text" placeholder="Ваше имя *"
                                class="w-full h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/50">
-                        <input id="customer-phone" type="tel" placeholder="Телефон WhatsApp (+7 7XX XXX-XX-XX) *"
-                               class="w-full h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/50">
+                        <div class="space-y-1">
+                            <input id="customer-phone" type="tel" inputmode="tel" maxlength="18"
+                                   oninput="formatPhoneInput(this)"
+                                   placeholder="+7 (7XX) XXX-XX-XX *"
+                                   class="w-full h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 font-mono text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/50">
+                            <p class="font-mono text-[10px] text-white/40 px-1">Формат номера РК: +7 (7XX) XXX-XX-XX (11 цифр)</p>
+                        </div>
                     </div>
 
                     <p id="checkout-error" class="text-xs text-rose-400 font-medium hidden"></p>
@@ -721,47 +814,161 @@
 
                 <button id="submit-order-btn" type="button" onclick="submitOrder()"
                         class="btn-tactile w-full py-4 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2">
-                    <i class="ph-fill ph-whatsapp-logo text-lg"></i>
-                    <span>Оформить заказ</span>
+                    <i class="ph-bold ph-check-circle text-lg"></i>
+                    <span>Подтвердить заказ</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- Order Tracking & Confirmation Modal -->
-    <div id="track-modal" class="modal-backdrop-anim fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeTrackModal()">
-        <div class="modal-panel-anim w-full max-w-md bg-[#0D0D10] border border-white/15 rounded-t-[32px] sm:rounded-[32px] p-6 sm:p-7 space-y-5 relative max-h-[90dvh] overflow-y-auto scroll-contain" style="padding-bottom: max(1.5rem, var(--sab));">
-            <div class="flex items-center justify-between">
-                <div>
-                    <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45 block">LIVE ORDER STATUS</span>
-                    <h3 class="font-editorial font-extrabold text-xl uppercase text-white mt-0.5">Статус заказа</h3>
+    <!-- Luxury Animated Order Confirmation Modal -->
+    <div id="order-success-modal" class="modal-backdrop-anim fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeOrderSuccessModal()">
+        <div class="modal-panel-anim w-full max-w-md bg-[#0B0B0E] border border-white/15 rounded-t-[32px] sm:rounded-[32px] p-6 sm:p-8 relative overflow-hidden shadow-2xl text-center" style="padding-bottom: max(1.75rem, var(--sab));">
+            <button type="button" onclick="closeOrderSuccessModal()" aria-label="Закрыть"
+                    class="btn-tactile absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center">
+                <i class="ph-bold ph-x text-sm"></i>
+            </button>
+
+            <!-- Big Animated Checkmark -->
+            <div class="relative w-24 h-24 mx-auto mt-2 mb-5 flex items-center justify-center">
+                <div class="success-halo absolute inset-0 rounded-full border border-emerald-400/50 bg-emerald-400/10"></div>
+                <svg class="w-20 h-20 relative z-10" viewBox="0 0 80 80" fill="none">
+                    <circle cx="40" cy="40" r="36" stroke="rgba(255,255,255,0.1)" stroke-width="2.5"></circle>
+                    <circle class="success-ring-stroke" cx="40" cy="40" r="36" stroke="#34D399" stroke-width="3" stroke-linecap="round" transform="rotate(-90 40 40)"></circle>
+                    <path class="success-tick-stroke" d="M25 41.5L35.2 51.5L55.5 29.5" stroke="#FFFFFF" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+            </div>
+
+            <!-- Animated Editorial Text -->
+            <div class="success-step-item success-step-1 space-y-2">
+                <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-emerald-400 block">ATLAS ARCHIVE • CONFIRMED</span>
+                <h3 class="font-editorial font-extrabold text-2xl sm:text-3xl uppercase text-white tracking-tight">
+                    ЗАКАЗ ОФОРМЛЕН
+                </h3>
+                <p class="text-xs sm:text-sm text-white/60 leading-relaxed max-w-xs mx-auto">
+                    Заявка передана менеджеру. Вы можете отслеживать статус сборки или написать нам напрямую.
+                </p>
+            </div>
+
+            <!-- Order Receipt Summary Card -->
+            <div class="success-step-item success-step-2 mt-5 p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-left space-y-2.5">
+                <div class="flex items-center justify-between gap-2 pb-2 border-b border-white/10">
+                    <span class="font-mono text-[10px] uppercase tracking-wider text-white/45">Номер заказа</span>
+                    <button type="button" onclick="copyCurrentOrderCode()" class="btn-tactile inline-flex items-center gap-1.5 font-mono text-sm font-bold text-white hover:text-emerald-300">
+                        <span id="success-order-code">#ATL-0000</span>
+                        <i class="ph-bold ph-copy text-xs text-white/55"></i>
+                    </button>
                 </div>
-                <button type="button" onclick="closeTrackModal()"
-                        class="btn-tactile w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center">
-                    <i class="ph-bold ph-x text-sm"></i>
+                <div class="flex items-center justify-between gap-2 text-xs">
+                    <span class="text-white/50 shrink-0">Получение</span>
+                    <span id="success-order-delivery" class="text-white font-medium text-right truncate">Курьер (Актобе)</span>
+                </div>
+                <div class="flex items-baseline justify-between gap-2 pt-1 border-t border-white/10">
+                    <span class="font-mono text-[10px] uppercase text-white/50">Итого к оплате</span>
+                    <span id="success-order-total" class="font-editorial font-extrabold text-lg text-white tabular-nums">0 ₸</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons: Track Order, Telegram & WhatsApp Questions -->
+            <div class="success-step-item success-step-3 mt-5 space-y-2.5">
+                <button type="button" onclick="openTrackFromSuccess()"
+                        class="btn-tactile w-full py-3.5 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2">
+                    <i class="ph-bold ph-package text-base"></i>
+                    <span>Отслеживать заказ</span>
+                </button>
+                <a id="success-wa-btn" href="https://wa.me/77064449457" target="_blank" rel="noopener noreferrer"
+                   class="btn-tactile w-full py-3.5 rounded-2xl border border-emerald-400/35 bg-emerald-500/15 hover:bg-emerald-500/25 font-bold text-xs uppercase tracking-wider text-emerald-200 flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-whatsapp-logo text-base text-emerald-400"></i>
+                    <span>Задать вопросы по заказу (WhatsApp)</span>
+                </a>
+                <a id="success-tg-btn" href="https://t.me/stocktonproduction" target="_blank" rel="noopener noreferrer"
+                   class="btn-tactile w-full py-3 rounded-2xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] font-semibold text-xs uppercase tracking-wider text-white/85 flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-telegram-logo text-base text-sky-400"></i>
+                    <span>Открыть Telegram (@stocktonproduction)</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Almost Full-Screen Detailed Order Tracking Modal -->
+    <div id="track-modal" class="modal-backdrop-anim fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-2 sm:p-5" onclick="if(event.target===this) closeTrackModal()">
+        <div class="modal-panel-anim w-full max-w-4xl h-[92dvh] sm:h-[88dvh] bg-[#0B0B0E] border border-white/15 rounded-[28px] sm:rounded-[34px] flex flex-col overflow-hidden relative shadow-2xl" style="padding-bottom: var(--sab);">
+            <!-- Sticky Top Bar -->
+            <div class="px-5 sm:px-8 py-4 sm:py-5 border-b border-white/10 bg-[#08080A] flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white">
+                        <i class="ph-bold ph-radar text-lg"></i>
+                    </div>
+                    <div>
+                        <span class="font-mono text-[10px] uppercase tracking-[0.24em] text-emerald-400 block">ATLAS LIVE TRACKER • AKTOBE</span>
+                        <h3 class="font-editorial font-extrabold text-xl sm:text-2xl uppercase text-white mt-0.5">Отслеживание заказа</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeTrackModal()" aria-label="Закрыть"
+                        class="btn-tactile w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                    <i class="ph-bold ph-x text-base"></i>
                 </button>
             </div>
 
-            <div class="flex gap-2">
-                <input id="track-code-input" type="text" placeholder="Код заказа (например ATL-4821)"
-                       class="flex-1 h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 font-mono text-xs uppercase text-white focus:outline-none focus:border-white/50">
-                <button type="button" onclick="lookupOrder()"
-                        class="btn-tactile px-4 h-11 rounded-xl bg-white text-black font-bold text-xs uppercase">
-                    Найти
-                </button>
+            <!-- Search Bar Inside Modal -->
+            <div class="px-5 sm:px-8 py-4 border-b border-white/10 bg-[#0D0D10] shrink-0">
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="relative flex-1">
+                        <i class="ph-bold ph-hash absolute left-3.5 top-1/2 -translate-y-1/2 text-white/40 text-sm"></i>
+                        <input id="track-code-input" type="text" placeholder="Введите номер заказа (например: ATL-4821)"
+                               onkeydown="if(event.key==='Enter') lookupOrder()"
+                               class="w-full h-12 pl-9 pr-4 rounded-xl bg-white/[0.05] border border-white/15 font-mono text-xs sm:text-sm uppercase text-white focus:outline-none focus:border-white/50">
+                    </div>
+                    <button type="button" onclick="lookupOrder()"
+                            class="btn-tactile h-12 px-6 rounded-xl bg-white text-black font-extrabold text-xs uppercase tracking-wider shrink-0">
+                        Проверить статус
+                    </button>
+                </div>
+                <div id="recent-orders-pills" class="hidden flex-wrap items-center gap-2 mt-3"></div>
             </div>
 
-            <div id="track-result" class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-xs text-white/65 leading-relaxed">
-                Введите номер заказа после оформления, чтобы проверить статус сборки и доставки по Актобе.
+            <!-- Scrollable Detailed Tracking Body -->
+            <div id="track-result" class="flex-1 overflow-y-auto scroll-contain p-5 sm:p-8">
+                <div class="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-3 py-10">
+                    <div class="w-16 h-16 rounded-3xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-white/40">
+                        <i class="ph-duotone ph-package text-3xl"></i>
+                    </div>
+                    <p class="font-editorial font-extrabold text-xl uppercase text-white">Детали вашего заказа</p>
+                    <p class="text-xs sm:text-sm text-white/55 leading-relaxed">
+                        Введите номер заказа <span class="font-mono text-white">ATL-XXXX</span>, чтобы увидеть этапы сборки, состав посылки, адрес доставки по Актобе и связь с менеджером.
+                    </p>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Subtle Toast Notification -->
-    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
-        <div class="px-5 py-3 rounded-2xl bg-white text-black font-bold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2">
-            <i class="ph-bold ph-check-circle text-base"></i>
+    <div id="toast-box" class="fixed top-20 sm:top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="px-4 py-2.5 rounded-2xl bg-[#111115]/95 border border-emerald-400/40 text-white font-bold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2">
+            <i class="ph-bold ph-check-circle text-base text-emerald-400"></i>
             <span id="toast-text">Добавлено в корзину</span>
+        </div>
+    </div>
+
+    <!-- Unmistakable Floating Bottom Checkout Bar -->
+    <div id="floating-checkout-bar" class="floating-cart-dock fixed left-1/2 z-40 w-[calc(100%-1.5rem)] max-w-md">
+        <div class="p-2.5 pl-4 rounded-[22px] bg-[#101014]/95 backdrop-blur-md border border-white/25 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex items-center justify-between gap-3">
+            <div onclick="openCartDrawer()" class="flex items-center gap-3 min-w-0 cursor-pointer">
+                <div class="relative w-10 h-10 rounded-xl bg-emerald-400/15 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
+                    <i class="ph-bold ph-shopping-bag text-lg"></i>
+                    <span id="dock-cart-qty" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-emerald-400 text-black font-mono text-[10px] font-extrabold flex items-center justify-center tabular-nums">1</span>
+                </div>
+                <div class="min-w-0">
+                    <span class="font-mono text-[9px] uppercase tracking-[0.2em] text-emerald-400 block">В КОРЗИНЕ</span>
+                    <span id="dock-cart-total" class="font-editorial font-extrabold text-base sm:text-lg text-white tabular-nums truncate block">0 ₸</span>
+                </div>
+            </div>
+
+            <button type="button" onclick="openCartDrawer()"
+                    class="btn-tactile shrink-0 px-5 py-3 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.14em] flex items-center gap-2 shadow-lg">
+                <span>Оформить</span>
+                <i class="ph-bold ph-arrow-right text-sm"></i>
+            </button>
         </div>
     </div>
 
@@ -908,6 +1115,13 @@
         const PROMOS = {
             ATLAS10: { type: 'percent', value: 10, label: 'Скидка 10% по коду ATLAS10' },
             AKTOBE: { type: 'fixed', value: 1500, label: 'Скидка 1 500 ₸ для Актобе' }
+        };
+
+        // Telegram Direct Delivery Config (укажи токен бота и свой Telegram Chat ID, чтобы заказы падали в ЛС мгновенно)
+        const TELEGRAM_CONFIG = {
+            botToken: '', // Например: '1234567890:AAF...'
+            chatId: '',   // Например: '987654321'
+            managerUsername: 'stocktonproduction'
         };
 
         // --- 2. APPLICATION STATE ---
@@ -1081,7 +1295,7 @@
                                 ? `<button type="button" disabled class="w-full py-3 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-[11px] uppercase tracking-wider text-white/35 cursor-not-allowed">Недоступен</button>`
                                 : isPreorder
                                     ? `<a href="https://wa.me/77064449457?text=${encodeURIComponent(`Здравствуйте! Хочу оформить предзаказ на ${p.name} (${formatPrice(p.price)})`)}" target="_blank" rel="noopener noreferrer" class="btn-tactile w-full py-3 rounded-xl border border-amber-300/35 bg-amber-400/10 hover:bg-amber-400/20 font-bold text-xs uppercase tracking-wider text-amber-200 flex items-center justify-center gap-2"><i class="ph-fill ph-whatsapp-logo text-sm"></i><span>По предзаказу</span></a>`
-                                    : `<button type="button" onclick="addToCart('${p.id}')" class="btn-tactile flex-1 py-3 rounded-xl bg-white text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2"><i class="ph-bold ph-plus text-sm"></i><span>В корзину</span></button>
+                                    : `<button type="button" onclick="addToCart('${p.id}', this)" class="btn-tactile flex-1 py-3 rounded-xl bg-white text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2"><i class="ph-bold ph-plus text-sm"></i><span>В корзину</span></button>
                                        <button type="button" onclick="openProductModal('${p.id}')" aria-label="Подробнее" class="btn-tactile w-11 h-11 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.12] text-white flex items-center justify-center"><i class="ph-bold ph-arrows-out-simple text-base"></i></button>`
                             }
                         </div>
@@ -1248,7 +1462,49 @@
         }
 
         // --- 5. CART, PROMOS & CHECKOUT ---
-        function addToCart(productId) {
+        function animateFlyToCart(sourceEl) {
+            if (!sourceEl || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+            const targetEl = document.getElementById('header-cart-count') || document.getElementById('floating-checkout-bar');
+            if (!targetEl) return;
+
+            const startRect = sourceEl.getBoundingClientRect();
+            const endRect = targetEl.getBoundingClientRect();
+
+            const orb = document.createElement('div');
+            orb.innerHTML = '<i class="ph-bold ph-check text-xs"></i>';
+            orb.style.cssText = `
+                position: fixed;
+                left: ${startRect.left + startRect.width / 2 - 14}px;
+                top: ${startRect.top + startRect.height / 2 - 14}px;
+                width: 28px;
+                height: 28px;
+                border-radius: 9999px;
+                background: #34D399;
+                color: #050505;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 9999;
+                pointer-events: none;
+                box-shadow: 0 0 20px rgba(52, 211, 153, 0.7);
+                transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.62s ease;
+            `;
+            document.body.appendChild(orb);
+
+            const dx = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
+            const dy = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+
+            requestAnimationFrame(() => {
+                orb.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.45)`;
+                orb.style.opacity = '0.2';
+            });
+
+            setTimeout(() => {
+                if (orb.parentNode) orb.parentNode.removeChild(orb);
+            }, 640);
+        }
+
+        function addToCart(productId, triggerBtn = null) {
             const p = PRODUCTS.find(x => x.id === productId);
             if (!p || p.status !== 'instock' || p.stock <= 0) return;
 
@@ -1261,6 +1517,20 @@
                 existing.qty += 1;
             } else {
                 state.cart.push({ id: p.id, qty: 1 });
+            }
+
+            if (triggerBtn) {
+                animateFlyToCart(triggerBtn);
+                const prevHtml = triggerBtn.innerHTML;
+                triggerBtn.classList.remove('bg-white', 'text-black');
+                triggerBtn.classList.add('bg-emerald-400', 'text-black');
+                triggerBtn.innerHTML = '<i class="ph-bold ph-check text-sm"></i><span>В корзине</span>';
+                clearTimeout(triggerBtn._addedTimer);
+                triggerBtn._addedTimer = setTimeout(() => {
+                    triggerBtn.classList.remove('bg-emerald-400');
+                    triggerBtn.classList.add('bg-white');
+                    triggerBtn.innerHTML = prevHtml;
+                }, 1300);
             }
 
             saveCart();
@@ -1291,6 +1561,11 @@
 
         function updateHeaderBadge(animate = false) {
             const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = state.cart.reduce((sum, item) => {
+                const p = PRODUCTS.find(x => x.id === item.id);
+                return sum + (p ? p.price * item.qty : 0);
+            }, 0);
+
             const badge = document.getElementById('header-cart-count');
             if (badge) {
                 badge.textContent = String(count);
@@ -1298,6 +1573,24 @@
                     badge.classList.remove('num-pop');
                     void badge.offsetWidth;
                     badge.classList.add('num-pop');
+                }
+            }
+
+            const dock = document.getElementById('floating-checkout-bar');
+            const dockQty = document.getElementById('dock-cart-qty');
+            const dockTotal = document.getElementById('dock-cart-total');
+            if (dock && dockQty && dockTotal) {
+                if (count > 0) {
+                    dockQty.textContent = String(count);
+                    dockTotal.textContent = formatPrice(subtotal);
+                    dock.classList.add('is-visible');
+                    if (animate) {
+                        dock.classList.remove('is-bumped');
+                        void dock.offsetWidth;
+                        dock.classList.add('is-bumped');
+                    }
+                } else {
+                    dock.classList.remove('is-visible', 'is-bumped');
                 }
             }
         }
@@ -1482,6 +1775,47 @@
             updateCartSummary();
         }
 
+        // Strict Kazakhstan Phone Mask (+7 (7XX) XXX-XX-XX) & Anti-Spam Validation
+        function formatPhoneInput(input) {
+            let digits = input.value.replace(/\D/g, '');
+            if (!digits) {
+                input.value = '';
+                return;
+            }
+            if (digits[0] === '8') {
+                digits = '7' + digits.slice(1);
+            } else if (digits[0] !== '7') {
+                digits = '7' + digits;
+            }
+            digits = digits.slice(0, 11);
+
+            let formatted = '+7';
+            if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
+            if (digits.length >= 4) formatted += ') ';
+            if (digits.length > 4) formatted += digits.slice(4, 7);
+            if (digits.length > 7) formatted += '-' + digits.slice(7, 9);
+            if (digits.length > 9) formatted += '-' + digits.slice(9, 11);
+
+            input.value = formatted;
+        }
+
+        function validateRealKzPhone(rawPhone) {
+            const digits = (rawPhone || '').replace(/\D/g, '');
+            if (digits.length !== 11 || !digits.startsWith('77')) {
+                return { valid: false, reason: 'Введите реальный номер Казахстана в формате +7 (7XX) XXX-XX-XX.' };
+            }
+            const subscriberPart = digits.slice(2); // 9 digits after +7 7
+            // Reject identical repeated digits like 77777777777 or 70000000000
+            if (/^(\d)\1{8}$/.test(subscriberPart)) {
+                return { valid: false, reason: 'Укажите настоящий номер телефона — повторяющиеся цифры не принимаются.' };
+            }
+            // Reject sequential fake digits like 123456789
+            if ('01234567890'.includes(subscriberPart) || '9876543210'.includes(subscriberPart)) {
+                return { valid: false, reason: 'Пожалуйста, введите действующий номер телефона для связи.' };
+            }
+            return { valid: true };
+        }
+
         function submitOrder() {
             if (isSubmittingOrder) return;
 
@@ -1490,20 +1824,31 @@
             const phone = document.getElementById('customer-phone')?.value.trim();
             const address = document.getElementById('customer-address')?.value.trim();
 
-            if (!name || !phone) {
-                errEl.textContent = 'Укажите ваше имя и номер телефона WhatsApp.';
+            if (!name || name.length < 2) {
+                errEl.textContent = 'Укажите ваше настоящее имя (минимум 2 буквы).';
                 errEl.classList.remove('hidden');
                 return;
             }
-            if (state.deliveryMethod !== 'pickup' && !address) {
-                errEl.textContent = 'Укажите адрес доставки по Актобе.';
+            const phoneCheck = validateRealKzPhone(phone);
+            if (!phoneCheck.valid) {
+                errEl.textContent = phoneCheck.reason;
+                errEl.classList.remove('hidden');
+                document.getElementById('customer-phone')?.focus();
+                return;
+            }
+            if (state.deliveryMethod !== 'pickup' && (!address || address.length < 4)) {
+                errEl.textContent = 'Укажите точный адрес доставки по Актобе (улица и дом).';
                 errEl.classList.remove('hidden');
                 return;
             }
             errEl.classList.add('hidden');
 
             isSubmittingOrder = true;
-            setTimeout(() => { isSubmittingOrder = false; }, 1200);
+            const submitBtn = document.getElementById('submit-order-btn');
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-lg"></i><span>Оформляем заказ...</span>';
+            }
 
             const totals = calculateTotals();
             const orderCode = `ATL-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -1513,26 +1858,48 @@
                 return `${idx + 1}. ${p.name} (${p.size}) × ${item.qty} — ${formatPrice(p.price * item.qty)}`;
             }).join('\n');
 
+            const detailedItems = state.cart.map(item => {
+                const p = PRODUCTS.find(x => x.id === item.id);
+                return {
+                    name: p.name,
+                    brand: p.brand,
+                    size: p.size,
+                    qty: item.qty,
+                    price: formatPrice(p.price * item.qty),
+                    img: p.images[0]
+                };
+            });
+
             const deliveryLabel = state.deliveryMethod === 'pickup'
                 ? 'Самовывоз (Актобе)'
                 : (state.deliveryMethod === 'express' ? `Яндекс Express (${address})` : `Курьер (${address})`);
 
-            // Save order locally for tracking modal
+            const orderData = {
+                code: orderCode,
+                name,
+                phone,
+                delivery: deliveryLabel,
+                deliveryMethod: state.deliveryMethod,
+                items: itemsLines,
+                detailedItems,
+                subtotal: formatPrice(totals.subtotal),
+                discount: totals.discount > 0 ? `-${formatPrice(totals.discount)}` : null,
+                deliveryCost: totals.deliveryText,
+                total: formatPrice(totals.total),
+                status: 'Принят в обработку • Передан менеджеру в Telegram',
+                createdAt: new Date().toLocaleString('ru-RU'),
+                createdTimestamp: Date.now()
+            };
+
+            // Save order locally for live tracking modal
             try {
                 const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
-                orders[orderCode] = {
-                    code: orderCode,
-                    name,
-                    delivery: deliveryLabel,
-                    total: formatPrice(totals.total),
-                    status: 'Принят в обработку • Менеджер свяжется в WhatsApp',
-                    createdAt: new Date().toLocaleString('ru-RU')
-                };
+                orders[orderCode] = orderData;
                 localStorage.setItem('atlas_orders_v2', JSON.stringify(orders));
             } catch (_) {}
 
-            const waMessage = [
-                `НОВЫЙ ЗАКАЗ ATLAS STORE • #${orderCode}`,
+            const tgMessage = [
+                `🖤 НОВЫЙ ЗАКАЗ ATLAS STORE • #${orderCode}`,
                 ``,
                 itemsLines,
                 ``,
@@ -1540,23 +1907,107 @@
                 totals.discount > 0 ? `Скидка (${state.promoCode}): -${formatPrice(totals.discount)}` : '',
                 `ИТОГО: ${formatPrice(totals.total)}`,
                 ``,
-                `Клиент: ${name} (${phone})`
+                `Клиент: ${name}`,
+                `Контакт: ${phone}`
             ].filter(Boolean).join('\n');
 
-            // Clear cart after successful order handoff
+            // Send directly to Telegram Bot API if configured
+            sendOrderToTelegramBot(tgMessage);
+
+            // Clear cart & show designer animated confirmation screen
             state.cart = [];
             saveCart();
             updateHeaderBadge();
             closeCartDrawer();
 
-            window.open(`https://wa.me/77064449457?text=${encodeURIComponent(waMessage)}`, '_blank');
-            document.getElementById('track-code-input').value = orderCode;
-            openTrackModal();
-            lookupOrder();
+            setTimeout(() => {
+                isSubmittingOrder = false;
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="ph-bold ph-check-circle text-lg"></i><span>Подтвердить заказ</span>';
+                }
+                openOrderSuccessModal(orderData, tgMessage);
+            }, 380);
+        }
+
+        async function sendOrderToTelegramBot(text) {
+            if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId) return false;
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CONFIG.chatId,
+                        text
+                    })
+                });
+                return res.ok;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        function openOrderSuccessModal(orderData, tgMessage) {
+            window._lastOrderCode = orderData.code;
+            const codeEl = document.getElementById('success-order-code');
+            const deliveryEl = document.getElementById('success-order-delivery');
+            const totalEl = document.getElementById('success-order-total');
+
+            if (codeEl) codeEl.textContent = `#${orderData.code}`;
+            if (deliveryEl) deliveryEl.textContent = orderData.delivery;
+            if (totalEl) totalEl.textContent = orderData.total;
+
+            const tgBtn = document.getElementById('success-tg-btn');
+            if (tgBtn) {
+                tgBtn.href = `https://t.me/${TELEGRAM_CONFIG.managerUsername}?text=${encodeURIComponent(tgMessage)}`;
+            }
+
+            const waBtn = document.getElementById('success-wa-btn');
+            if (waBtn) {
+                const waQuestionText = `Здравствуйте! У меня вопрос по заказу #${orderData.code} (${orderData.total}) в ATLAS STORE.`;
+                waBtn.href = `https://wa.me/77064449457?text=${encodeURIComponent(waQuestionText)}`;
+            }
+
+            const modal = document.getElementById('order-success-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setBodyScrollLock(true);
+            requestAnimationFrame(() => {
+                modal.classList.add('is-open');
+            });
+        }
+
+        function closeOrderSuccessModal() {
+            const modal = document.getElementById('order-success-modal');
+            if (!modal) return;
+            modal.classList.remove('is-open');
+            setBodyScrollLock(false);
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 340);
+        }
+
+        function copyCurrentOrderCode() {
+            if (!window._lastOrderCode) return;
+            copyPromoQuick(window._lastOrderCode);
+            showToast(`Номер заказа #${window._lastOrderCode} скопирован`);
+        }
+
+        function openTrackFromSuccess() {
+            const code = window._lastOrderCode || '';
+            closeOrderSuccessModal();
+            setTimeout(() => {
+                const input = document.getElementById('track-code-input');
+                if (input) input.value = code;
+                openTrackModal();
+                lookupOrder();
+            }, 350);
         }
 
         // --- 6. ORDER TRACKING MODAL ---
         function openTrackModal() {
+            renderRecentOrdersPills();
             const modal = document.getElementById('track-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -1564,6 +2015,36 @@
             requestAnimationFrame(() => {
                 modal.classList.add('is-open');
             });
+
+            // Auto-load last order if input is empty
+            const input = document.getElementById('track-code-input');
+            if (input && !input.value.trim()) {
+                try {
+                    const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
+                    const keys = Object.keys(orders);
+                    if (keys.length) {
+                        input.value = keys[keys.length - 1];
+                        lookupOrder();
+                    }
+                } catch (_) {}
+            }
+        }
+
+        function renderRecentOrdersPills() {
+            const box = document.getElementById('recent-orders-pills');
+            if (!box) return;
+            try {
+                const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
+                const keys = Object.keys(orders).reverse().slice(0, 4);
+                if (!keys.length) {
+                    box.classList.add('hidden');
+                    return;
+                }
+                box.classList.remove('hidden');
+                box.classList.add('flex');
+                box.innerHTML = `<span class="font-mono text-[10px] uppercase text-white/40">Ваши заказы:</span>` +
+                    keys.map(k => `<button type="button" onclick="document.getElementById('track-code-input').value='${k}';lookupOrder();" class="btn-tactile px-2.5 py-1 rounded-lg bg-white/[0.06] hover:bg-white/15 border border-white/12 font-mono text-[11px] font-bold text-white">#${k}</button>`).join('');
+            } catch (_) {}
         }
 
         function closeTrackModal() {
@@ -1585,19 +2066,144 @@
                 const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
                 const order = orders[code];
                 if (order) {
-                    res.innerHTML = `
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between">
-                                <span class="font-mono font-bold text-white">#${order.code}</span>
-                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] uppercase">Активен</span>
+                    const elapsedMins = order.createdTimestamp
+                        ? Math.floor((Date.now() - order.createdTimestamp) / 60000)
+                        : 0;
+                    const step2Done = elapsedMins >= 5;
+                    const step3Done = elapsedMins >= 25;
+
+                    const itemsHtml = Array.isArray(order.detailedItems) && order.detailedItems.length
+                        ? order.detailedItems.map(it => `
+                            <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.03] border border-white/10">
+                                <img src="${getOptimizedImg(it.img, 140, 175, 75)}" onerror="this.src='${it.img}'" class="w-12 h-14 rounded-xl object-cover bg-black shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <p class="font-mono text-[9px] uppercase text-white/45 truncate">${it.brand}</p>
+                                    <p class="font-bold text-xs text-white truncate">${it.name}</p>
+                                    <p class="font-mono text-[11px] text-white/60 mt-0.5">${it.size} • ${it.qty} шт.</p>
+                                </div>
+                                <span class="font-mono text-xs font-bold text-white tabular-nums">${it.price}</span>
                             </div>
-                            <p class="text-white font-semibold">${order.status}</p>
-                            <p class="text-white/50">Получение: ${order.delivery}</p>
-                            <p class="font-mono text-white font-bold">Сумма: ${order.total}</p>
+                        `).join('')
+                        : `<pre class="font-sans text-xs text-white/80 whitespace-pre-line">${order.items}</pre>`;
+
+                    const waSupportMsg = `Здравствуйте! Хочу уточнить детали по заказу #${order.code} (${order.total}) в ATLAS STORE.`;
+
+                    res.innerHTML = `
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                            <!-- Left Column: Animated Visual Timeline -->
+                            <div class="lg:col-span-7 space-y-5">
+                                <div class="track-stage-card p-5 rounded-3xl bg-white/[0.03] border border-white/12 flex flex-wrap items-center justify-between gap-3" style="transition-delay: 0.05s;">
+                                    <div>
+                                        <span class="font-mono text-[10px] uppercase tracking-widest text-white/45 block">НОМЕР ЗАКАЗА</span>
+                                        <span class="font-editorial font-extrabold text-2xl sm:text-3xl text-white">#${order.code}</span>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-mono text-[11px] font-bold uppercase inline-flex items-center gap-1.5">
+                                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                                            В работе
+                                        </span>
+                                        <span class="font-mono text-[10px] text-white/45 block mt-1.5">Создан: ${order.createdAt}</span>
+                                    </div>
+                                </div>
+
+                                <!-- 4-Step Animated Progress Tracker -->
+                                <div class="track-stage-card p-5 sm:p-6 rounded-3xl bg-white/[0.03] border border-white/12 space-y-5" style="transition-delay: 0.14s;">
+                                    <div class="flex items-center justify-between">
+                                        <h4 class="font-mono text-xs uppercase tracking-wider text-white/60">Этапы выполнения</h4>
+                                        <span class="font-mono text-[11px] text-emerald-400 font-bold">Актобе • Склад</span>
+                                    </div>
+
+                                    <div class="relative pl-8 space-y-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-white/15">
+                                        <!-- Stage 1 -->
+                                        <div class="relative">
+                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full bg-emerald-400 text-black flex items-center justify-center">
+                                                <i class="ph-bold ph-check text-xs"></i>
+                                            </span>
+                                            <p class="font-bold text-sm text-white">1. Заказ оформлен и передан в Telegram</p>
+                                            <p class="text-xs text-white/55 mt-0.5">Заявка зафиксирована в системе ATLAS STORE (${order.createdAt}).</p>
+                                        </div>
+
+                                        <!-- Stage 2 -->
+                                        <div class="relative">
+                                            <span class="track-node-active absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step2Done ? 'bg-emerald-400 text-black' : 'bg-[#0B0B0E] border-2 border-emerald-400 text-emerald-400'} flex items-center justify-center">
+                                                <i class="ph-bold ${step2Done ? 'ph-check' : 'ph-circles-four'} text-xs"></i>
+                                            </span>
+                                            <p class="font-bold text-sm text-white">2. Проверка наличия и сборка на складе</p>
+                                            <p class="text-xs text-white/55 mt-0.5">Менеджер проверяет вещь, упаковку и связывается с вами по номеру <span class="font-mono text-white">${order.phone || 'указанному в заказе'}</span>.</p>
+                                        </div>
+
+                                        <!-- Stage 3 -->
+                                        <div class="relative">
+                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step3Done ? 'bg-emerald-400 text-black' : 'bg-white/10 border border-white/25 text-white/50'} flex items-center justify-center">
+                                                <i class="ph-bold ph-moped text-xs"></i>
+                                            </span>
+                                            <p class="font-bold text-sm ${step3Done ? 'text-white' : 'text-white/70'}">3. Передача курьеру / подготовка к самовывозу</p>
+                                            <p class="text-xs text-white/45 mt-0.5">Способ получения: ${order.delivery}</p>
+                                        </div>
+
+                                        <!-- Stage 4 -->
+                                        <div class="relative">
+                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full bg-white/10 border border-white/20 text-white/40 flex items-center justify-center">
+                                                <i class="ph-bold ph-house-line text-xs"></i>
+                                            </span>
+                                            <p class="font-bold text-sm text-white/55">4. Вручение заказа</p>
+                                            <p class="text-xs text-white/40 mt-0.5">Доставка по Актобе в день подтверждения.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Column: Items, Receipt & WhatsApp Support -->
+                            <div class="lg:col-span-5 space-y-4">
+                                <div class="track-stage-card p-5 rounded-3xl bg-white/[0.03] border border-white/12 space-y-3" style="transition-delay: 0.22s;">
+                                    <h4 class="font-mono text-xs uppercase tracking-wider text-white/60">Состав заказа</h4>
+                                    <div class="space-y-2.5">${itemsHtml}</div>
+
+                                    <div class="pt-3 border-t border-white/10 space-y-1.5 text-xs">
+                                        <div class="flex justify-between text-white/55">
+                                            <span>Получатель</span>
+                                            <span class="text-white font-semibold">${order.name || 'Клиент'}</span>
+                                        </div>
+                                        <div class="flex justify-between text-white/55">
+                                            <span>Доставка</span>
+                                            <span class="text-white text-right max-w-[180px]">${order.delivery}</span>
+                                        </div>
+                                        <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                                            <span class="font-bold uppercase text-white">Итого</span>
+                                            <span class="font-editorial font-extrabold text-xl text-white tabular-nums">${order.total}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="track-stage-card space-y-2.5" style="transition-delay: 0.3s;">
+                                    <a href="https://wa.me/77064449457?text=${encodeURIComponent(waSupportMsg)}" target="_blank" rel="noopener noreferrer"
+                                       class="btn-tactile w-full py-3.5 rounded-2xl bg-emerald-500 text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+                                        <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+                                        <span>Задать вопрос по заказу в WhatsApp</span>
+                                    </a>
+                                    <a href="https://t.me/${TELEGRAM_CONFIG.managerUsername}?text=${encodeURIComponent(waSupportMsg)}" target="_blank" rel="noopener noreferrer"
+                                       class="btn-tactile w-full py-3 rounded-2xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] font-bold text-xs uppercase tracking-wider text-white flex items-center justify-center gap-2">
+                                        <i class="ph-fill ph-telegram-logo text-base text-sky-400"></i>
+                                        <span>Связаться в Telegram</span>
+                                    </a>
+                                </div>
+                            </div>
                         </div>
                     `;
                 } else {
-                    res.textContent = `Заказ #${code} не найден на этом устройстве. Если вы оформляли его с другого телефона — напишите номер заказа нам в WhatsApp.`;
+                    res.innerHTML = `
+                        <div class="h-full flex flex-col items-center justify-center text-center max-w-md mx-auto space-y-4 py-10">
+                            <p class="font-editorial font-extrabold text-xl uppercase text-white">Заказ #${code} не найден</p>
+                            <p class="text-xs sm:text-sm text-white/55 leading-relaxed">
+                                На этом устройстве нет локальной записи о заказе <span class="font-mono text-white">#${code}</span>. Если вы оформляли его с другого телефона — уточните статус напрямую в WhatsApp.
+                            </p>
+                            <a href="https://wa.me/77064449457?text=${encodeURIComponent(`Здравствуйте! Подскажите статус заказа #${code} в ATLAS STORE.`)}" target="_blank" rel="noopener noreferrer"
+                               class="btn-tactile px-6 py-3.5 rounded-2xl bg-emerald-500 text-black font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2">
+                                <i class="ph-fill ph-whatsapp-logo text-base"></i>
+                                <span>Уточнить в WhatsApp</span>
+                            </a>
+                        </div>
+                    `;
                 }
             } catch (_) {
                 res.textContent = 'Не удалось проверить статус.';
@@ -1684,6 +2290,7 @@
             if (e.key === 'Escape') {
                 closeProductModal();
                 closeCartDrawer();
+                closeOrderSuccessModal();
                 closeTrackModal();
             }
         });
