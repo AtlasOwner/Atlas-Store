@@ -812,11 +812,18 @@
                     </div>
                 </div>
 
-                <button id="submit-order-btn" type="button" onclick="submitOrder()"
-                        class="btn-tactile w-full py-4 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2">
-                    <i class="ph-bold ph-check-circle text-lg"></i>
-                    <span>Подтвердить заказ</span>
-                </button>
+                <div class="space-y-2">
+                    <button id="submit-order-btn" type="button" onclick="submitOrder()"
+                            class="btn-tactile w-full py-4 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-check-circle text-lg"></i>
+                        <span>Подтвердить заказ</span>
+                    </button>
+                    <button type="button" onclick="clearCartWithConfirm()"
+                            class="btn-tactile w-full py-2.5 rounded-xl border border-rose-500/35 bg-rose-500/10 hover:bg-rose-500/20 font-mono text-[11px] font-bold uppercase tracking-wider text-rose-300 flex items-center justify-center gap-1.5">
+                        <i class="ph-bold ph-trash text-sm"></i>
+                        <span>Очистить корзину</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1117,10 +1124,10 @@
             AKTOBE: { type: 'fixed', value: 1500, label: 'Скидка 1 500 ₸ для Актобе' }
         };
 
-        // Telegram Direct Delivery Config (укажи токен бота и свой Telegram Chat ID, чтобы заказы падали в ЛС мгновенно)
+        // Telegram Direct Delivery Config (заказы автоматически приходят в Telegram-бот)
         const TELEGRAM_CONFIG = {
-            botToken: '', // Например: '1234567890:AAF...'
-            chatId: '',   // Например: '987654321'
+            botToken: '9011948412:AAETNNjXkyeN-3CkCZrjnQ0aM8rN4-LYx3A',
+            chatId: '7873590340',
             managerUsername: 'stocktonproduction'
         };
 
@@ -1559,6 +1566,16 @@
             renderCartDrawer();
         }
 
+        function clearCartWithConfirm() {
+            if (!state.cart.length) return;
+            state.cart = [];
+            state.promoCode = null;
+            saveCart();
+            updateHeaderBadge();
+            renderCartDrawer();
+            showToast('Корзина очищена');
+        }
+
         function updateHeaderBadge(animate = false) {
             const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
             const subtotal = state.cart.reduce((sum, item) => {
@@ -1825,10 +1842,11 @@
             const address = document.getElementById('customer-address')?.value.trim();
 
             if (!name || name.length < 2) {
-                errEl.textContent = 'Укажите ваше настоящее имя (минимум 2 буквы).';
+                errEl.textContent = 'Укажите ваше имя.';
                 errEl.classList.remove('hidden');
                 return;
             }
+
             const phoneCheck = validateRealKzPhone(phone);
             if (!phoneCheck.valid) {
                 errEl.textContent = phoneCheck.reason;
@@ -1836,8 +1854,9 @@
                 document.getElementById('customer-phone')?.focus();
                 return;
             }
+
             if (state.deliveryMethod !== 'pickup' && (!address || address.length < 4)) {
-                errEl.textContent = 'Укажите точный адрес доставки по Актобе (улица и дом).';
+                errEl.textContent = 'Укажите точный адрес доставки по Актобе.';
                 errEl.classList.remove('hidden');
                 return;
             }
@@ -1847,28 +1866,28 @@
             const submitBtn = document.getElementById('submit-order-btn');
             if (submitBtn) {
                 submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-lg"></i><span>Оформляем заказ...</span>';
+                submitBtn.innerHTML = '<i class="ph-bold ph-spinner animate-spin text-base"></i><span>Оформляем...</span>';
             }
 
             const totals = calculateTotals();
             const orderCode = `ATL-${Math.floor(1000 + Math.random() * 9000)}`;
 
-            const itemsLines = state.cart.map((item, idx) => {
-                const p = PRODUCTS.find(x => x.id === item.id);
-                return `${idx + 1}. ${p.name} (${p.size}) × ${item.qty} — ${formatPrice(p.price * item.qty)}`;
-            }).join('\n');
-
             const detailedItems = state.cart.map(item => {
                 const p = PRODUCTS.find(x => x.id === item.id);
                 return {
-                    name: p.name,
+                    id: p.id,
                     brand: p.brand,
+                    name: p.name,
                     size: p.size,
                     qty: item.qty,
                     price: formatPrice(p.price * item.qty),
                     img: p.images[0]
                 };
             });
+
+            const itemsLines = detailedItems.map((it, idx) =>
+                `${idx + 1}. ${it.name} (${it.size}) × ${it.qty} — ${it.price}`
+            ).join('\n');
 
             const deliveryLabel = state.deliveryMethod === 'pickup'
                 ? 'Самовывоз (Актобе)'
@@ -1879,19 +1898,14 @@
                 name,
                 phone,
                 delivery: deliveryLabel,
-                deliveryMethod: state.deliveryMethod,
                 items: itemsLines,
                 detailedItems,
-                subtotal: formatPrice(totals.subtotal),
-                discount: totals.discount > 0 ? `-${formatPrice(totals.discount)}` : null,
-                deliveryCost: totals.deliveryText,
                 total: formatPrice(totals.total),
-                status: 'Принят в обработку • Передан менеджеру в Telegram',
+                status: 'Принят в обработку • Передан менеджеру',
                 createdAt: new Date().toLocaleString('ru-RU'),
                 createdTimestamp: Date.now()
             };
 
-            // Save order locally for live tracking modal
             try {
                 const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
                 orders[orderCode] = orderData;
@@ -1908,11 +1922,11 @@
                 `ИТОГО: ${formatPrice(totals.total)}`,
                 ``,
                 `Клиент: ${name}`,
-                `Контакт: ${phone}`
+                `Телефон: ${phone}`
             ].filter(Boolean).join('\n');
 
-            // Send directly to Telegram Bot API if configured
-            sendOrderToTelegramBot(tgMessage);
+            // Send directly to Telegram Bot API if configured (with interactive inline buttons + red Cancel button)
+            sendOrderToTelegramBot(tgMessage, orderCode);
 
             // Clear cart & show designer animated confirmation screen
             state.cart = [];
@@ -1930,20 +1944,130 @@
             }, 380);
         }
 
-        async function sendOrderToTelegramBot(text) {
+        async function sendOrderToTelegramBot(text, orderCode = '') {
             if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId) return false;
+            const endpoint = `https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`;
+
+            // Inline keyboard sent with every new order in Telegram (including red Cancel button)
+            const replyMarkup = orderCode ? {
+                inline_keyboard: [
+                    [
+                        { text: '📦 Сборка заказа', callback_data: `st|${orderCode}|2|Сборка заказа на складе` },
+                        { text: '🛵 В пути', callback_data: `st|${orderCode}|3|Заказ в пути по Актобе` }
+                    ],
+                    [
+                        { text: '✅ Выдан / Доставлен', callback_data: `st|${orderCode}|4|Заказ успешно вручён` }
+                    ],
+                    [
+                        { text: '❌ Отменить заказ', callback_data: `st|${orderCode}|-1|Заказ отменён`, style: 'danger' }
+                    ]
+                ]
+            } : undefined;
+
+            const payload = {
+                chat_id: TELEGRAM_CONFIG.chatId,
+                text,
+                ...(replyMarkup ? { reply_markup: replyMarkup } : {})
+            };
+
             try {
-                const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`, {
+                const res = await fetch(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        chat_id: TELEGRAM_CONFIG.chatId,
-                        text
-                    })
+                    body: JSON.stringify(payload)
                 });
-                return res.ok;
+                if (res.ok) return true;
+            } catch (_) {}
+
+            // Fallback via URL-encoded no-cors GET/POST in case browser CORS blocks JSON preflight
+            try {
+                const params = new URLSearchParams({
+                    chat_id: TELEGRAM_CONFIG.chatId,
+                    text
+                });
+                if (replyMarkup) {
+                    params.set('reply_markup', JSON.stringify(replyMarkup));
+                }
+                await fetch(`${endpoint}?${params.toString()}`, {
+                    method: 'GET',
+                    mode: 'no-cors',
+                    keepalive: true
+                });
+                return true;
             } catch (_) {
                 return false;
+            }
+        }
+
+        // Sync live order statuses sent by admin in Telegram Bot (via getUpdates)
+        async function syncOrderStatusFromTelegram(orderCode) {
+            if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId || !orderCode) return null;
+            try {
+                const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/getUpdates?limit=40&allowed_updates=["message","callback_query"]`);
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (!data.ok || !Array.isArray(data.result)) return null;
+
+                const cleanCode = orderCode.toUpperCase();
+                let latestOverride = null;
+
+                for (const upd of data.result) {
+                    // 1. Check inline button presses (callback_query)
+                    if (upd.callback_query && String(upd.callback_query.from?.id) === String(TELEGRAM_CONFIG.chatId)) {
+                        const cbData = upd.callback_query.data || '';
+                        if (cbData.startsWith(`st|${cleanCode}|`)) {
+                            const [, , stageStr, label] = cbData.split('|');
+                            const stage = Number(stageStr);
+                            latestOverride = {
+                                stage,
+                                label,
+                                cancelled: stage === -1,
+                                updatedAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+                            };
+                        }
+                    }
+
+                    // 2. Check manual admin commands: /status ATL-XXXX <text> or /cancel ATL-XXXX
+                    if (upd.message && String(upd.message.chat?.id) === String(TELEGRAM_CONFIG.chatId)) {
+                        const msgText = (upd.message.text || '').trim();
+                        const statusMatch = msgText.match(new RegExp(`^/status(?:@\\w+)?\\s+#?${cleanCode}\\s+(.+)$`, 'i'));
+                        if (statusMatch) {
+                            const customLabel = statusMatch[1].trim();
+                            const lower = customLabel.toLowerCase();
+                            let stage = 2;
+                            let cancelled = false;
+                            if (/отмен|cancel|возврат/.test(lower)) { stage = -1; cancelled = true; }
+                            else if (/доставлен|выдан|вручен|завершен|готов/.test(lower)) { stage = 4; }
+                            else if (/пути|курьер|едет|выехал|доставк|яндекс/.test(lower)) { stage = 3; }
+                            latestOverride = {
+                                stage,
+                                label: customLabel,
+                                cancelled,
+                                updatedAt: new Date(upd.message.date * 1000).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+                            };
+                        }
+                        const cancelMatch = msgText.match(new RegExp(`^/cancel(?:@\\w+)?\\s+#?${cleanCode}(?:\\s+(.+))?$`, 'i'));
+                        if (cancelMatch) {
+                            latestOverride = {
+                                stage: -1,
+                                label: cancelMatch[1] ? `Отменён: ${cancelMatch[1].trim()}` : 'Заказ отменён',
+                                cancelled: true,
+                                updatedAt: new Date(upd.message.date * 1000).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
+                            };
+                        }
+                    }
+                }
+
+                if (latestOverride) {
+                    const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
+                    if (orders[cleanCode]) {
+                        orders[cleanCode].tgStatus = latestOverride;
+                        localStorage.setItem('atlas_orders_v2', JSON.stringify(orders));
+                    }
+                }
+                return latestOverride;
+            } catch (_) {
+                return null;
             }
         }
 
@@ -2057,7 +2181,7 @@
             }, 340);
         }
 
-        function lookupOrder() {
+        async function lookupOrder() {
             const code = document.getElementById('track-code-input')?.value.trim().toUpperCase().replace(/^#/, '');
             const res = document.getElementById('track-result');
             if (!code || !res) return;
@@ -2066,11 +2190,18 @@
                 const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
                 const order = orders[code];
                 if (order) {
+                    // Fetch latest status updated via Telegram bot (/status ATL-XXXX or inline buttons)
+                    const liveTgStatus = await syncOrderStatusFromTelegram(code);
+                    const activeStatus = liveTgStatus || order.tgStatus || null;
+
                     const elapsedMins = order.createdTimestamp
                         ? Math.floor((Date.now() - order.createdTimestamp) / 60000)
                         : 0;
-                    const step2Done = elapsedMins >= 5;
-                    const step3Done = elapsedMins >= 25;
+                    const currentStage = activeStatus ? activeStatus.stage : (elapsedMins >= 25 ? 3 : (elapsedMins >= 5 ? 2 : 1));
+                    const isCancelled = activeStatus ? Boolean(activeStatus.cancelled) : false;
+                    const step2Done = !isCancelled && currentStage >= 2;
+                    const step3Done = !isCancelled && currentStage >= 3;
+                    const step4Done = !isCancelled && currentStage >= 4;
 
                     const itemsHtml = Array.isArray(order.detailedItems) && order.detailedItems.length
                         ? order.detailedItems.map(it => `
@@ -2087,21 +2218,27 @@
                         : `<pre class="font-sans text-xs text-white/80 whitespace-pre-line">${order.items}</pre>`;
 
                     const waSupportMsg = `Здравствуйте! Хочу уточнить детали по заказу #${order.code} (${order.total}) в ATLAS STORE.`;
+                    const statusPillHtml = isCancelled
+                        ? `<span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 font-mono text-[11px] font-bold uppercase inline-flex items-center gap-1.5">
+                               <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                               ${activeStatus.label}
+                           </span>`
+                        : `<span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-mono text-[11px] font-bold uppercase inline-flex items-center gap-1.5">
+                               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                               ${activeStatus ? activeStatus.label : 'В работе'}
+                           </span>`;
 
                     res.innerHTML = `
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                             <!-- Left Column: Animated Visual Timeline -->
                             <div class="lg:col-span-7 space-y-5">
-                                <div class="track-stage-card p-5 rounded-3xl bg-white/[0.03] border border-white/12 flex flex-wrap items-center justify-between gap-3" style="transition-delay: 0.05s;">
+                                <div class="track-stage-card p-5 rounded-3xl bg-white/[0.03] border ${isCancelled ? 'border-rose-500/35' : 'border-white/12'} flex flex-wrap items-center justify-between gap-3" style="transition-delay: 0.05s;">
                                     <div>
                                         <span class="font-mono text-[10px] uppercase tracking-widest text-white/45 block">НОМЕР ЗАКАЗА</span>
                                         <span class="font-editorial font-extrabold text-2xl sm:text-3xl text-white">#${order.code}</span>
                                     </div>
                                     <div class="text-right">
-                                        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-mono text-[11px] font-bold uppercase inline-flex items-center gap-1.5">
-                                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                                            В работе
-                                        </span>
+                                        ${statusPillHtml}
                                         <span class="font-mono text-[10px] text-white/45 block mt-1.5">Создан: ${order.createdAt}</span>
                                     </div>
                                 </div>
@@ -2110,22 +2247,22 @@
                                 <div class="track-stage-card p-5 sm:p-6 rounded-3xl bg-white/[0.03] border border-white/12 space-y-5" style="transition-delay: 0.14s;">
                                     <div class="flex items-center justify-between">
                                         <h4 class="font-mono text-xs uppercase tracking-wider text-white/60">Этапы выполнения</h4>
-                                        <span class="font-mono text-[11px] text-emerald-400 font-bold">Актобе • Склад</span>
+                                        <span class="font-mono text-[11px] ${isCancelled ? 'text-rose-400' : 'text-emerald-400'} font-bold">${isCancelled ? 'Отменён' : 'Актобе • Склад'}</span>
                                     </div>
 
                                     <div class="relative pl-8 space-y-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-white/15">
                                         <!-- Stage 1 -->
                                         <div class="relative">
-                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full bg-emerald-400 text-black flex items-center justify-center">
-                                                <i class="ph-bold ph-check text-xs"></i>
+                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full ${isCancelled ? 'bg-rose-500 text-white' : 'bg-emerald-400 text-black'} flex items-center justify-center">
+                                                <i class="ph-bold ${isCancelled ? 'ph-x' : 'ph-check'} text-xs"></i>
                                             </span>
-                                            <p class="font-bold text-sm text-white">1. Заказ оформлен и передан в Telegram</p>
-                                            <p class="text-xs text-white/55 mt-0.5">Заявка зафиксирована в системе ATLAS STORE (${order.createdAt}).</p>
+                                            <p class="font-bold text-sm text-white">${isCancelled ? activeStatus.label : '1. Заказ оформлен и передан в Telegram'}</p>
+                                            <p class="text-xs text-white/55 mt-0.5">${isCancelled ? 'Если заказ отменён по ошибке — свяжитесь с менеджером ниже.' : `Заявка зафиксирована в системе ATLAS STORE (${order.createdAt}).`}</p>
                                         </div>
 
                                         <!-- Stage 2 -->
-                                        <div class="relative">
-                                            <span class="track-node-active absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step2Done ? 'bg-emerald-400 text-black' : 'bg-[#0B0B0E] border-2 border-emerald-400 text-emerald-400'} flex items-center justify-center">
+                                        <div class="relative ${isCancelled ? 'opacity-40' : ''}">
+                                            <span class="${currentStage === 2 ? 'track-node-active' : ''} absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step2Done ? 'bg-emerald-400 text-black' : 'bg-[#0B0B0E] border-2 border-emerald-400 text-emerald-400'} flex items-center justify-center">
                                                 <i class="ph-bold ${step2Done ? 'ph-check' : 'ph-circles-four'} text-xs"></i>
                                             </span>
                                             <p class="font-bold text-sm text-white">2. Проверка наличия и сборка на складе</p>
@@ -2133,20 +2270,20 @@
                                         </div>
 
                                         <!-- Stage 3 -->
-                                        <div class="relative">
-                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step3Done ? 'bg-emerald-400 text-black' : 'bg-white/10 border border-white/25 text-white/50'} flex items-center justify-center">
+                                        <div class="relative ${isCancelled ? 'opacity-40' : ''}">
+                                            <span class="${currentStage === 3 ? 'track-node-active' : ''} absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step3Done ? 'bg-emerald-400 text-black' : 'bg-white/10 border border-white/25 text-white/50'} flex items-center justify-center">
                                                 <i class="ph-bold ph-moped text-xs"></i>
                                             </span>
-                                            <p class="font-bold text-sm ${step3Done ? 'text-white' : 'text-white/70'}">3. Передача курьеру / подготовка к самовывозу</p>
+                                            <p class="font-bold text-sm ${step3Done ? 'text-white' : 'text-white/70'}">3. В пути / передан курьеру или на самовывоз</p>
                                             <p class="text-xs text-white/45 mt-0.5">Способ получения: ${order.delivery}</p>
                                         </div>
 
                                         <!-- Stage 4 -->
-                                        <div class="relative">
-                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full bg-white/10 border border-white/20 text-white/40 flex items-center justify-center">
-                                                <i class="ph-bold ph-house-line text-xs"></i>
+                                        <div class="relative ${isCancelled ? 'opacity-40' : ''}">
+                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step4Done ? 'bg-emerald-400 text-black' : 'bg-white/10 border border-white/20 text-white/40'} flex items-center justify-center">
+                                                <i class="ph-bold ${step4Done ? 'ph-check' : 'ph-house-line'} text-xs"></i>
                                             </span>
-                                            <p class="font-bold text-sm text-white/55">4. Вручение заказа</p>
+                                            <p class="font-bold text-sm ${step4Done ? 'text-white' : 'text-white/55'}">4. Вручение заказа</p>
                                             <p class="text-xs text-white/40 mt-0.5">Доставка по Актобе в день подтверждения.</p>
                                         </div>
                                     </div>
