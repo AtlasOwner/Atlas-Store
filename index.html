@@ -2,19 +2,67 @@
 <html lang="ru" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>ATLAS STORE — Обновление витрины</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <title>ATLAS STORE — Streetwear &amp; Headwear Archive • Актобе</title>
+    <meta name="description" content="ATLAS STORE — кураторский streetwear и головные уборы в Актобе: Essentials, Corteiz, Nike Nocta, Stussy, Chrome Hearts, Mea Culpa. В наличии и под заказ.">
     <meta name="theme-color" content="#050505">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="canonical" href="https://atlasaktobe.store/">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="ATLAS STORE — Streetwear Archive • Актобе">
+    <meta property="og:description" content="Кураторская селекция Essentials, Corteiz, Nocta, Stussy. В наличии в Актобе, бесплатная доставка от 2 позиций.">
+    <meta property="og:image" content="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
+    <meta property="og:type" content="website">
+
+    <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
     <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
 
+    <!-- Editorial Fashion Typography: Syne + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://wsrv.nl" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Syne', 'Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#050505',
+                        charcoal: '#0C0C0E',
+                        slate: '#141418',
+                        chalk: '#F5F5F7',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <!-- Schema.org Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ClothingStore",
+      "name": "ATLAS STORE",
+      "url": "https://atlasaktobe.store/",
+      "logo": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png",
+      "telephone": "+77064449457",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Актобе",
+        "addressCountry": "KZ"
+      }
+    }
+    </script>
 
     <style>
         :root {
@@ -22,173 +70,1630 @@
             --sab: env(safe-area-inset-bottom, 0px);
         }
 
-        html, body {
+        html {
+            scroll-behavior: smooth;
             background-color: #050505;
-            color: #FFFFFF;
-            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif;
-            letter-spacing: -0.015em;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            margin: 0;
-            padding: 0;
+            color: #F5F5F7;
         }
 
         body {
-            min-height: 100dvh;
-            padding-top: max(16px, var(--sat));
-            padding-bottom: max(20px, var(--sab));
+            background-color: #050505;
+            color: #F5F5F7;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            padding-top: var(--sat);
+            padding-bottom: max(24px, var(--sab));
+        }
+
+        body.modal-lock {
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        /* Editorial Display Headline Styling */
+        .font-editorial {
+            font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.045em;
+            line-height: 0.92;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Subtle Architectural Grid Background */
+        .fashion-grid-bg {
             background-image:
-                radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.09) 0%, rgba(5, 5, 5, 0) 58%),
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 36px 36px, 36px 36px;
+                linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+            background-size: 48px 48px;
         }
 
-        .glass-panel {
-            background: linear-gradient(180deg, rgba(22, 22, 27, 0.88) 0%, rgba(11, 11, 14, 0.96) 100%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            border-top: 1px solid rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+        /* Ambient Slow Drift Background */
+        @keyframes ambientFloatSlow {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(18px, -14px, 0) scale(1.04); }
+        }
+        .ambient-drift {
+            animation: ambientFloatSlow 18s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
 
-        .btn-spring {
-            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+        /* Luxury Reveal Choreography (GPU-friendly transform + opacity) */
+        @keyframes editorialReveal {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 18px, 0) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+        .hero-stagger {
+            opacity: 0;
+            animation: editorialReveal 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.06s; }
+        .delay-2 { animation-delay: 0.16s; }
+        .delay-3 { animation-delay: 0.26s; }
+        .delay-4 { animation-delay: 0.36s; }
+        .delay-5 { animation-delay: 0.44s; }
+
+        /* Product Card Stagger & Hover Elevation */
+        .editorial-card {
+            background: #0B0B0D;
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+            transition:
+                opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            contain: layout paint;
+        }
+        .editorial-card.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        @media (hover: hover) {
+            .editorial-card.is-visible:hover {
+                border-color: rgba(255, 255, 255, 0.36);
+                transform: translate3d(0, -4px, 0);
+            }
+            .editorial-card:hover .product-photo {
+                transform: scale(1.04);
+            }
+        }
+        .product-photo {
+            transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease;
+        }
+
+        /* Photo Skeleton Shimmer */
+        @keyframes skeletonPulse {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .photo-skeleton {
+            background: linear-gradient(90deg, #0E0E12 25%, #18181F 50%, #0E0E12 75%);
+            background-size: 200% 100%;
+            animation: skeletonPulse 1.8s ease-in-out infinite;
+        }
+
+        /* Product Detail Modal & Photo Crossfade */
+        .modal-backdrop-anim {
+            opacity: 0;
+            transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop-anim.is-open {
+            opacity: 1;
+        }
+        .modal-panel-anim {
+            opacity: 0;
+            transform: translate3d(0, 22px, 0) scale(0.975);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .modal-backdrop-anim.is-open .modal-panel-anim {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        .detail-photo-zoom {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+        }
+        @media (hover: hover) {
+            .detail-photo-stage:hover .detail-photo-zoom {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Slide-Over Cart Drawer (100dvh + Safe Area for iOS Safari) */
+        .cart-backdrop-anim {
+            opacity: 0;
+            transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cart-backdrop-anim.is-open {
+            opacity: 1;
+        }
+        .cart-panel-anim {
+            height: 100dvh;
+            padding-top: var(--sat);
+            padding-bottom: var(--sab);
+            transform: translate3d(100%, 0, 0);
+            transition: transform 0.48s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .cart-backdrop-anim.is-open .cart-panel-anim {
+            transform: translate3d(0, 0, 0);
+        }
+
+        .scroll-contain {
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @keyframes cartItemIn {
+            0% { opacity: 0; transform: translate3d(12px, 0, 0); }
+            100% { opacity: 1; transform: translate3d(0, 0, 0); }
+        }
+        .cart-item-row {
+            animation: cartItemIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes subtleNumberPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .num-pop {
+            animation: subtleNumberPop 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Tactile Button & Icon Micro-interactions */
+        .btn-tactile {
+            touch-action: manipulation;
+            transition:
+                transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease,
+                opacity 0.25s ease;
             -webkit-tap-highlight-color: transparent;
         }
-        .btn-spring:active {
+        .btn-tactile:active {
             transform: scale(0.96);
         }
+        .btn-tactile i {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @media (hover: hover) {
+            .btn-tactile:hover i.icon-shift {
+                transform: translate3d(2px, 2px, 0);
+            }
+        }
 
-        @keyframes floatLogo {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-5px); }
-        }
-        .logo-float {
-            animation: floatLogo 4s ease-in-out infinite;
+        /* Prevent iOS Safari input auto-zoom */
+        @media screen and (max-width: 768px) {
+            input, select, textarea {
+                font-size: 16px !important;
+            }
         }
 
-        @keyframes scanLine {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(200%); }
+        /* Respect Reduced Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .hero-stagger, .editorial-card {
+                opacity: 1 !important;
+                transform: none !important;
+                filter: none !important;
+            }
+            #snow-canvas {
+                display: none !important;
+            }
         }
-        .progress-shimmer {
-            animation: scanLine 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="flex flex-col items-center justify-between px-4">
+<body class="fashion-grid-bg min-h-screen selection:bg-white selection:text-black">
 
-    <!-- Top Brand Header -->
-    <header class="w-full max-w-md flex items-center justify-between pt-1">
-        <div class="flex items-center gap-2.5">
-            <img src="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png"
-                 alt="ATLAS STORE"
-                 onerror="this.style.display='none'"
-                 class="w-8 h-8 rounded-xl object-cover border border-white/20">
-            <span class="font-extrabold text-sm tracking-[0.14em] uppercase text-white">ATLAS STORE</span>
+    <!-- Subtle Atmospheric Snow Layer -->
+    <canvas id="snow-canvas" aria-hidden="true" class="fixed inset-0 z-30 pointer-events-none w-full h-full"></canvas>
+
+    <!-- Sticky Glass Header -->
+    <header class="sticky top-0 z-40 bg-[#050505]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Wordmark -->
+            <a href="#top" class="flex items-center gap-3 group hero-stagger delay-1">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden border border-white/25 bg-black shrink-0 transition-transform duration-500 group-hover:scale-105">
+                    <img src="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png"
+                         alt="ATLAS STORE"
+                         onerror="this.style.display='none'"
+                         class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <span class="font-editorial font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">ATLAS</span>
+                    <span class="font-mono text-[9px] uppercase tracking-[0.28em] text-white/50 block mt-1">AKTOBE • STORE</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-[0.18em] text-white/65">
+                <a href="#catalog" class="relative py-1 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">Каталог</a>
+                <a href="#manifesto" class="relative py-1 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">О селекции</a>
+                <a href="#delivery" class="relative py-1 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">Доставка</a>
+                <button type="button" onclick="openTrackModal()" class="relative py-1 hover:text-white transition-colors uppercase after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">Трекинг заказа</button>
+            </nav>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="openTrackModal()"
+                        class="btn-tactile h-10 px-3 sm:px-4 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] font-mono text-[11px] uppercase tracking-wider text-white/85 flex items-center gap-2">
+                    <i class="ph-bold ph-package text-sm"></i>
+                    <span class="hidden sm:inline">Статус</span>
+                </button>
+
+                <button type="button" onclick="openCartDrawer()"
+                        class="btn-tactile h-10 sm:h-11 px-4 sm:px-5 rounded-xl bg-white text-black font-bold text-xs uppercase tracking-wider flex items-center gap-2.5">
+                    <i class="ph-bold ph-shopping-bag text-base"></i>
+                    <span>Корзина</span>
+                    <span id="header-cart-count" class="px-1.5 py-0.5 rounded-md bg-black text-white font-mono text-[10px] font-bold tabular-nums">0</span>
+                </button>
+            </div>
         </div>
-        <span class="font-mono text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/12 text-white/65">
-            AKTOBE
-        </span>
     </header>
 
-    <!-- Center Maintenance Card -->
-    <main class="w-full max-w-md my-auto py-6">
-        <div class="glass-panel rounded-[32px] p-6 sm:p-8 text-center space-y-6 relative overflow-hidden">
+    <!-- Editorial High-Fashion Hero -->
+    <section id="top" class="relative border-b border-white/10 overflow-hidden">
+        <!-- Subtle Slow Ambient Light Orb -->
+        <div aria-hidden="true" class="ambient-drift pointer-events-none absolute -top-28 -right-24 w-96 h-96 rounded-full bg-white/[0.035] blur-3xl"></div>
 
-            <!-- Status Pill -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/12 border border-amber-300/30 text-amber-200 font-mono text-[11px] font-bold uppercase tracking-wider">
-                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                <span>ТЕХНИЧЕСКОЕ ОБНОВЛЕНИЕ</span>
-            </div>
-
-            <!-- Logo Showcase -->
-            <div class="relative mx-auto w-24 h-24 rounded-[26px] bg-black border border-white/20 p-1.5 shadow-[0_0_40px_rgba(255,255,255,0.16)] logo-float flex items-center justify-center">
-                <img src="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png"
-                     alt="ATLAS STORE Logo"
-                     class="w-full h-full object-cover rounded-[20px]">
-            </div>
-
-            <!-- Headline & Explanation -->
-            <div class="space-y-2.5">
-                <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
-                    Обновляем каталог<br>ATLAS STORE
-                </h1>
-                <p class="text-xs sm:text-sm text-white/65 leading-relaxed max-w-xs mx-auto">
-                    Сейчас на сайте идут плановые технические работы и обновление наличия. <strong class="text-white">Магазин работает в обычном режиме</strong> — оформить заказ или уточнить наличие можно напрямую в WhatsApp.
-                </p>
-            </div>
-
-            <!-- Progress Bar Indicator -->
-            <div class="space-y-1.5 text-left bg-white/[0.04] border border-white/10 rounded-2xl p-3.5">
-                <div class="flex items-center justify-between font-mono text-[10px] text-white/55 uppercase">
-                    <span>Синхронизация склада</span>
-                    <span class="text-white font-bold">Скоро вернёмся</span>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 sm:pt-14 sm:pb-16 relative z-10">
+            <!-- Top Editorial Metadata Row -->
+            <div class="hero-stagger delay-1 flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-white/10 font-mono text-[10px] sm:text-xs uppercase tracking-[0.2em] text-white/50">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-white">DROP 01 • В НАЛИЧИИ В АКТОБЕ</span>
                 </div>
-                <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden relative">
-                    <div class="w-1/2 h-full rounded-full bg-white progress-shimmer"></div>
+                <span>50.2839° N, 57.1670° E</span>
+            </div>
+
+            <!-- Main Asymmetric Fashion Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 pt-8 sm:pt-10 items-end">
+                <div class="lg:col-span-8 space-y-6">
+                    <p class="hero-stagger delay-2 font-mono text-xs uppercase tracking-[0.25em] text-white/55">
+                        CURATED ARCHIVE // STREETWEAR &amp; HEADWEAR
+                    </p>
+                    <h1 class="hero-stagger delay-2 font-editorial font-extrabold text-[40px] sm:text-[72px] lg:text-[92px] uppercase text-white tracking-tighter">
+                        ATLAS<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/85 to-white/35">STORE</span>
+                    </h1>
+                    <p class="hero-stagger delay-3 max-w-xl text-sm sm:text-base text-white/65 leading-relaxed font-normal">
+                        Отборные силуэты тяжелого трикотажа и лимитированных головных уборов. Каждая позиция в единичном экземпляре в Актобе — без ожидания неделями и переплат посредникам.
+                    </p>
+
+                    <div class="hero-stagger delay-4 flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#catalog"
+                           class="btn-tactile px-7 py-4 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.16em] inline-flex items-center gap-3">
+                            <span>Смотреть коллекцию</span>
+                            <i class="ph-bold ph-arrow-down-right text-base icon-shift"></i>
+                        </a>
+                        <a href="https://wa.me/77064449457?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%B2%20ATLAS%20STORE"
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-tactile px-6 py-4 rounded-2xl border border-white/20 bg-white/[0.04] hover:bg-white/[0.1] font-bold text-xs uppercase tracking-[0.16em] text-white inline-flex items-center gap-2.5">
+                            <i class="ph-fill ph-whatsapp-logo text-base"></i>
+                            <span>Консьерж в WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Lookbook Spec Card -->
+                <div class="lg:col-span-4 hero-stagger delay-5">
+                    <div class="rounded-[26px] border border-white/15 bg-[#0B0B0D]/90 p-5 sm:p-6 space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">ARCHIVE SPEC</span>
+                            <span class="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-white text-black font-bold">FW/26</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+                                <span class="font-mono text-[10px] uppercase text-white/45 block">В наличии</span>
+                                <span class="font-editorial font-extrabold text-2xl text-white mt-1 block">6 ПОЗИЦИЙ</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
+                                <span class="font-mono text-[10px] uppercase text-white/45 block">Доставка</span>
+                                <span class="font-editorial font-extrabold text-2xl text-white mt-1 block">0 ₸ ОТ 2 ШТ</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-white/60">
+                            <div class="flex items-center justify-between py-1 border-b border-white/[0.06]">
+                                <span>Самовывоз в Актобе</span>
+                                <span class="font-mono text-white font-semibold">Бесплатно</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1 border-b border-white/[0.06]">
+                                <span>Курьер в день заказа</span>
+                                <span class="font-mono text-white font-semibold">от 500 ₸</span>
+                            </div>
+                            <div class="flex items-center justify-between py-1">
+                                <span>Промокод на 1-й заказ</span>
+                                <button type="button" onclick="copyPromoQuick('ATLAS10')" class="font-mono text-white underline underline-offset-4 font-bold">ATLAS10</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Direct Order CTA Buttons -->
-            <div class="space-y-2.5 pt-1">
-                <a href="https://wa.me/77064449457?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D1%84%D0%BE%D1%80%D0%BC%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%20%D0%B2%20ATLAS%20STORE%20(%D0%90%D0%BA%D1%82%D0%BE%D0%B1%D0%B5)"
-                   target="_blank" rel="noopener noreferrer"
-                   class="btn-spring w-full py-4 px-5 rounded-2xl bg-white text-black font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[0_0_30px_rgba(255,255,255,0.28)]">
-                    <i class="ph-fill ph-whatsapp-logo text-xl"></i>
-                    <span>Заказать через WhatsApp</span>
-                </a>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="copyPhone()"
-                            class="btn-spring py-3 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 font-mono text-[11px] font-semibold text-white/90 flex items-center justify-center gap-1.5">
-                        <i class="ph-bold ph-copy text-sm"></i>
-                        <span id="phone-btn-text">+7 706 444-94-57</span>
-                    </button>
-
-                    <a href="https://t.me/stocktonproduction" target="_blank" rel="noopener noreferrer"
-                       class="btn-spring py-3 px-3 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/12 text-xs font-semibold text-white/90 flex items-center justify-center gap-1.5">
-                        <i class="ph-fill ph-telegram-logo text-sm"></i>
-                        <span>Telegram</span>
-                    </a>
-                </div>
+    <!-- Catalog Controls & Editorial Grid -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-8">
+        <!-- Section Title + Search -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-white/45 block mb-2">01 // КАТАЛОГ СЕЛЕКЦИИ</span>
+                <h2 class="font-editorial font-extrabold text-3xl sm:text-5xl uppercase text-white tracking-tight">
+                    АКТУАЛЬНЫЙ ДРОП
+                </h2>
             </div>
 
-            <!-- Quick Stock Note -->
-            <div class="pt-3 border-t border-white/10 text-[11px] text-white/50 flex items-center justify-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                <span>Доставка по Актобе от 2 товаров — 0 ₸</span>
+            <!-- Search Input -->
+            <div class="relative w-full md:w-80">
+                <i class="ph-bold ph-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-white/45 text-base"></i>
+                <input id="search-input" type="text" oninput="applyFilters()"
+                       placeholder="Поиск: Essentials, Corteiz, Nocta..."
+                       class="w-full h-12 pl-11 pr-4 rounded-2xl bg-[#0D0D10] border border-white/15 focus:border-white/50 focus:outline-none text-sm text-white placeholder:text-white/35 transition-colors">
             </div>
+        </div>
+
+        <!-- Filter Pills Bar -->
+        <div class="flex items-center justify-between gap-4 overflow-x-auto no-scrollbar pb-1">
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="setCategoryFilter('all')" data-cat="all"
+                        class="cat-pill btn-tactile shrink-0 px-4 py-2.5 rounded-xl bg-white text-black font-bold text-xs uppercase tracking-wider">
+                    Все (8)
+                </button>
+                <button type="button" onclick="setCategoryFilter('instock')" data-cat="instock"
+                        class="cat-pill btn-tactile shrink-0 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/12 text-white/75 hover:text-white font-semibold text-xs uppercase tracking-wider">
+                    В наличии (6)
+                </button>
+                <button type="button" onclick="setCategoryFilter('apparel')" data-cat="apparel"
+                        class="cat-pill btn-tactile shrink-0 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/12 text-white/75 hover:text-white font-semibold text-xs uppercase tracking-wider">
+                    Одежда
+                </button>
+                <button type="button" onclick="setCategoryFilter('headwear')" data-cat="headwear"
+                        class="cat-pill btn-tactile shrink-0 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/12 text-white/75 hover:text-white font-semibold text-xs uppercase tracking-wider">
+                    Головные уборы
+                </button>
+                <button type="button" onclick="setCategoryFilter('preorder')" data-cat="preorder"
+                        class="cat-pill btn-tactile shrink-0 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/12 text-white/75 hover:text-white font-semibold text-xs uppercase tracking-wider">
+                    В пути
+                </button>
+            </div>
+
+            <span id="results-counter" class="hidden sm:inline font-mono text-xs text-white/45 shrink-0">
+                Показано: 8 из 8
+            </span>
+        </div>
+
+        <!-- Product Cards Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+            <!-- Rendered by JS -->
         </div>
     </main>
 
-    <!-- Bottom Footer -->
-    <footer class="w-full max-w-md text-center pb-2">
-        <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
-            © 2026 ATLAS STORE • ATLASAKTOBE.STORE
-        </p>
+    <!-- Editorial Brand Manifesto & Delivery Info -->
+    <section id="manifesto" class="border-t border-white/10 bg-[#08080A]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <div class="lg:col-span-5 space-y-4">
+                <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-white/45 block">02 // СТАНДАРТ ATLAS</span>
+                <h2 class="font-editorial font-extrabold text-3xl sm:text-4xl uppercase text-white">
+                    ТОЛЬКО ЖИВОЙ СТОК И ЧЕСТНЫЙ СЕРВИС
+                </h2>
+                <p class="text-sm text-white/60 leading-relaxed">
+                    Мы не продаём воздух по предоплате на месяц вперёд. Почти весь каталог физически лежит на складе в Актобе — вы можете забрать заказ самовывозом в день обращения или заказать курьера до двери.
+                </p>
+            </div>
+
+            <div id="delivery" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-6 rounded-3xl border border-white/12 bg-[#0D0D10] space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
+                        <i class="ph-bold ph-seal-check text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white">Плотность и фурнитура</h3>
+                    <p class="text-xs text-white/55 leading-relaxed">
+                        Тяжелый хлопок 460–500 GSM, объёмный силиконовый принт и плотная вязка без торчащих ниток.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl border border-white/12 bg-[#0D0D10] space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
+                        <i class="ph-bold ph-moped text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white">Доставка по Актобе</h3>
+                    <p class="text-xs text-white/55 leading-relaxed">
+                        При заказе от 2 любых вещей доставка по городу — <strong class="text-white">0 ₸</strong>. Самовывоз всегда бесплатный.
+                    </p>
+                </div>
+
+                <div class="p-6 rounded-3xl border border-white/12 bg-[#0D0D10] space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
+                        <i class="ph-bold ph-paper-plane-tilt text-xl"></i>
+                    </div>
+                    <h3 class="font-bold text-base text-white">Прямая связь 24/7</h3>
+                    <p class="text-xs text-white/55 leading-relaxed">
+                        Замеры по сантиметрам и дополнительные видеообзоры по запросу в WhatsApp или Telegram.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Editorial Footer -->
+    <footer class="border-t border-white/10 bg-[#050505]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div class="space-y-1.5">
+                <div class="font-editorial font-extrabold text-xl tracking-tight text-white">ATLAS STORE</div>
+                <p class="font-mono text-[11px] text-white/45 uppercase tracking-wider">
+                    Актобе, Казахстан • +7 706 444-94-57
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="https://wa.me/77064449457" target="_blank" rel="noopener noreferrer"
+                   class="btn-tactile px-4 py-2.5 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] font-mono text-xs text-white flex items-center gap-2">
+                    <i class="ph-fill ph-whatsapp-logo text-base"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a href="https://t.me/stocktonproduction" target="_blank" rel="noopener noreferrer"
+                   class="btn-tactile px-4 py-2.5 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] font-mono text-xs text-white flex items-center gap-2">
+                    <i class="ph-fill ph-telegram-logo text-base"></i>
+                    <span>Техподдержка (@stocktonproduction)</span>
+                </a>
+            </div>
+        </div>
     </footer>
 
+    <!-- Product Quick View Modal -->
+    <div id="product-modal" class="modal-backdrop-anim fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeProductModal()">
+        <div class="modal-panel-anim w-full max-w-3xl bg-[#0D0D10] border border-white/15 rounded-t-[32px] sm:rounded-[32px] overflow-hidden max-h-[92dvh] flex flex-col sm:flex-row relative shadow-2xl" style="padding-bottom: var(--sab);">
+            <button type="button" onclick="closeProductModal()"
+                    class="btn-tactile absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center">
+                <i class="ph-bold ph-x text-base"></i>
+            </button>
+
+            <!-- Gallery Side -->
+            <div class="sm:w-1/2 bg-[#08080A] relative flex flex-col justify-between shrink-0">
+                <div class="detail-photo-stage aspect-[4/5] max-h-[46dvh] sm:max-h-none w-full overflow-hidden photo-skeleton">
+                    <img id="modal-main-img" src="" alt="" width="1200" height="1500" class="detail-photo-zoom w-full h-full object-cover">
+                </div>
+                <div id="modal-thumbs" class="hidden gap-2 p-3 bg-black/60 border-t border-white/10"></div>
+            </div>
+
+            <!-- Details Side -->
+            <div class="sm:w-1/2 p-6 sm:p-8 overflow-y-auto scroll-contain flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span id="modal-brand" class="font-mono text-[10px] uppercase tracking-[0.2em] px-2.5 py-1 rounded-md bg-white/10 text-white/80">BRAND</span>
+                        <span id="modal-status-badge" class="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">В наличии</span>
+                    </div>
+
+                    <h3 id="modal-title" class="font-editorial font-extrabold text-2xl sm:text-3xl text-white uppercase leading-tight">Product Name</h3>
+
+                    <div class="flex items-baseline gap-3">
+                        <span id="modal-price" class="font-editorial font-extrabold text-2xl text-white tabular-nums">0 ₸</span>
+                        <span id="modal-old-price" class="font-mono text-sm text-white/35 line-through tabular-nums hidden">0 ₸</span>
+                    </div>
+
+                    <p id="modal-desc" class="text-xs sm:text-sm text-white/65 leading-relaxed"></p>
+
+                    <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-white/45">Размер:</span>
+                            <span id="modal-size" class="font-mono font-bold text-white">ONE SIZE</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-white/45">Остаток на складе:</span>
+                            <span id="modal-stock" class="font-mono font-bold text-white">1 шт.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2.5 pt-2">
+                    <button id="modal-add-btn" type="button"
+                            class="btn-tactile w-full py-4 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-shopping-bag text-base"></i>
+                        <span>Добавить в корзину</span>
+                    </button>
+                    <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="btn-tactile w-full py-3.5 rounded-2xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] font-bold text-xs uppercase tracking-wider text-white flex items-center justify-center gap-2">
+                        <i class="ph-fill ph-whatsapp-logo text-base"></i>
+                        <span>Запросить замеры в WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-Over Cart & Checkout Drawer -->
+    <div id="cart-drawer" class="cart-backdrop-anim fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden justify-end" onclick="if(event.target===this) closeCartDrawer()">
+        <div class="cart-panel-anim w-full max-w-md bg-[#0B0B0E] border-l border-white/15 flex flex-col justify-between overflow-hidden shadow-2xl">
+            <!-- Drawer Header -->
+            <div class="p-5 sm:p-6 border-b border-white/10 flex items-center justify-between shrink-0">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45 block">ATLAS CHECKOUT</span>
+                    <h3 class="font-editorial font-extrabold text-xl uppercase text-white mt-0.5">Ваша корзина</h3>
+                </div>
+                <button type="button" onclick="closeCartDrawer()"
+                        class="btn-tactile w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center">
+                    <i class="ph-bold ph-x text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Scrollable Body -->
+            <div class="flex-1 overflow-y-auto scroll-contain p-5 sm:p-6 space-y-6">
+                <div id="cart-items-container" class="space-y-3"></div>
+
+                <!-- Checkout Form (shown when cart not empty) -->
+                <div id="checkout-section" class="hidden space-y-5 pt-4 border-t border-white/10">
+                    <!-- Promo Code -->
+                    <div class="space-y-2">
+                        <label class="font-mono text-[10px] uppercase tracking-wider text-white/50 block">Промокод (ATLAS10 / AKTOBE)</label>
+                        <div class="flex gap-2">
+                            <input id="promo-input" type="text" placeholder="Введите промокод"
+                                   class="flex-1 h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-xs font-mono uppercase text-white focus:outline-none focus:border-white/50">
+                            <button type="button" onclick="applyPromoCode()"
+                                    class="btn-tactile px-4 h-11 rounded-xl bg-white/12 hover:bg-white/20 font-mono text-xs font-bold uppercase text-white">
+                                Применить
+                            </button>
+                        </div>
+                        <p id="promo-feedback" class="font-mono text-[11px] hidden"></p>
+                    </div>
+
+                    <!-- Delivery Method -->
+                    <div class="space-y-2">
+                        <label class="font-mono text-[10px] uppercase tracking-wider text-white/50 block">Способ получения (Актобе)</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button type="button" onclick="setDeliveryMethod('standard')" data-del="standard"
+                                    class="del-btn btn-tactile py-2.5 px-2 rounded-xl bg-white text-black font-bold text-[11px] uppercase">
+                                Курьер
+                            </button>
+                            <button type="button" onclick="setDeliveryMethod('express')" data-del="express"
+                                    class="del-btn btn-tactile py-2.5 px-2 rounded-xl bg-white/[0.05] border border-white/12 text-white/75 font-semibold text-[11px] uppercase">
+                                Яндекс / Express
+                            </button>
+                            <button type="button" onclick="setDeliveryMethod('pickup')" data-del="pickup"
+                                    class="del-btn btn-tactile py-2.5 px-2 rounded-xl bg-white/[0.05] border border-white/12 text-white/75 font-semibold text-[11px] uppercase">
+                                Самовывоз
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Zone & Address -->
+                    <div id="delivery-address-fields" class="space-y-3">
+                        <select id="zone-select" onchange="updateCartSummary()"
+                                class="w-full h-11 px-3.5 rounded-xl bg-[#141418] border border-white/15 text-xs text-white focus:outline-none">
+                            <option value="center">Центр / 11–12 мкр / Батыс-2 — 500 ₸</option>
+                            <option value="old">Старый город / Жилгородок / Москва — 700 ₸</option>
+                            <option value="suburb">Пригород / Заречный / Каргалинское — 1 000 ₸</option>
+                        </select>
+                        <input id="customer-address" type="text" placeholder="Улица, дом, квартира / подъезд *"
+                               class="w-full h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/50">
+                    </div>
+
+                    <!-- Customer Contacts -->
+                    <div class="space-y-3">
+                        <input id="customer-name" type="text" placeholder="Ваше имя *"
+                               class="w-full h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/50">
+                        <input id="customer-phone" type="tel" placeholder="Телефон WhatsApp (+7 7XX XXX-XX-XX) *"
+                               class="w-full h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 text-xs text-white placeholder:text-white/35 focus:outline-none focus:border-white/50">
+                    </div>
+
+                    <p id="checkout-error" class="text-xs text-rose-400 font-medium hidden"></p>
+                </div>
+            </div>
+
+            <!-- Drawer Footer Summary -->
+            <div id="cart-footer" class="hidden p-5 sm:p-6 border-t border-white/10 bg-[#08080A] space-y-4 shrink-0">
+                <div class="space-y-1.5 text-xs">
+                    <div class="flex justify-between text-white/60">
+                        <span>Товары</span>
+                        <span id="summary-subtotal" class="font-mono text-white tabular-nums">0 ₸</span>
+                    </div>
+                    <div id="summary-discount-row" class="hidden justify-between text-emerald-400">
+                        <span>Скидка по промокоду</span>
+                        <span id="summary-discount" class="font-mono tabular-nums">-0 ₸</span>
+                    </div>
+                    <div class="flex justify-between text-white/60">
+                        <span>Доставка</span>
+                        <span id="summary-delivery" class="font-mono text-white tabular-nums">0 ₸</span>
+                    </div>
+                    <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+                        <span class="font-bold text-sm uppercase text-white">Итого к оплате</span>
+                        <span id="summary-total" class="font-editorial font-extrabold text-2xl text-white tabular-nums">0 ₸</span>
+                    </div>
+                </div>
+
+                <button id="submit-order-btn" type="button" onclick="submitOrder()"
+                        class="btn-tactile w-full py-4 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2">
+                    <i class="ph-fill ph-whatsapp-logo text-lg"></i>
+                    <span>Оформить заказ</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Tracking & Confirmation Modal -->
+    <div id="track-modal" class="modal-backdrop-anim fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeTrackModal()">
+        <div class="modal-panel-anim w-full max-w-md bg-[#0D0D10] border border-white/15 rounded-t-[32px] sm:rounded-[32px] p-6 sm:p-7 space-y-5 relative max-h-[90dvh] overflow-y-auto scroll-contain" style="padding-bottom: max(1.5rem, var(--sab));">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45 block">LIVE ORDER STATUS</span>
+                    <h3 class="font-editorial font-extrabold text-xl uppercase text-white mt-0.5">Статус заказа</h3>
+                </div>
+                <button type="button" onclick="closeTrackModal()"
+                        class="btn-tactile w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center">
+                    <i class="ph-bold ph-x text-sm"></i>
+                </button>
+            </div>
+
+            <div class="flex gap-2">
+                <input id="track-code-input" type="text" placeholder="Код заказа (например ATL-4821)"
+                       class="flex-1 h-11 px-3.5 rounded-xl bg-white/[0.05] border border-white/15 font-mono text-xs uppercase text-white focus:outline-none focus:border-white/50">
+                <button type="button" onclick="lookupOrder()"
+                        class="btn-tactile px-4 h-11 rounded-xl bg-white text-black font-bold text-xs uppercase">
+                    Найти
+                </button>
+            </div>
+
+            <div id="track-result" class="p-4 rounded-2xl bg-white/[0.03] border border-white/10 text-xs text-white/65 leading-relaxed">
+                Введите номер заказа после оформления, чтобы проверить статус сборки и доставки по Актобе.
+            </div>
+        </div>
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-300">
+        <div class="px-5 py-3 rounded-2xl bg-white text-black font-bold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2">
+            <i class="ph-bold ph-check-circle text-base"></i>
+            <span id="toast-text">Добавлено в корзину</span>
+        </div>
+    </div>
+
     <script>
-        function copyPhone() {
-            const phone = '+77064449457';
+        // --- 1. PRODUCT ARCHIVE DATA (EXACT STOCK & GITHUB PHOTOS) ---
+        const PRODUCTS = [
+            {
+                id: 'essentials-hoodie',
+                brand: 'FEAR OF GOD ESSENTIALS',
+                name: 'Essentials Fleece Hoodie',
+                tag: 'NEW | WINTER',
+                category: 'apparel',
+                price: 13490,
+                oldPrice: null,
+                size: 'M (Oversize)',
+                stock: 1,
+                status: 'instock',
+                images: [
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20flatlay-%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D0%B0%20%D1%81%D0%B5%D1%80%D0%BE%D0%B3%D0%BE%20%D1%85%D1%83%D0%B4%D0%B8%20ESSENTIALS.png',
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A1%D0%B5%D1%80%D0%B0%D1%8F%20%D1%85%D1%83%D0%B4%D0%B8%20ESSENTIALS%20%D0%BD%D0%B0%20%D1%87%D1%91%D1%80%D0%BD%D0%BE%D0%BC%20%D1%84%D0%BE%D0%BD%D0%B5.png'
+                ],
+                desc: 'Плотный футер 480 GSM в оттенке Heather Grey. Объёмный прорезиненный логотип ESSENTIALS на спине и груди, двойной капюшон без шнурков.'
+            },
+            {
+                id: 'essentials-pants',
+                brand: 'FEAR OF GOD ESSENTIALS',
+                name: 'Essentials Fleece Pants',
+                tag: 'NEW | WINTER',
+                category: 'apparel',
+                price: 12990,
+                oldPrice: null,
+                size: 'M (Relaxed)',
+                stock: 1,
+                status: 'instock',
+                images: [
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A1%D0%B5%D1%80%D1%8B%D0%B5%20%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5%20%D0%B1%D1%80%D1%8E%D0%BA%D0%B8%20Essentials%20%D0%BD%D0%B0%20%D1%87%D1%91%D1%80%D0%BD%D0%BE%D0%BC%20%D1%84%D0%BE%D0%BD%D0%B5.png'
+                ],
+                desc: 'Спортивные брюки из плотного хлопка с мягким начёсом. Удлинённые фирменные шнурки, прорезиненный патч и идеальная посадка в комплект к худи.'
+            },
+            {
+                id: 'nocta-balaclava',
+                brand: 'NIKE × NOCTA',
+                name: 'Nike Nocta Reflective Ski Mask',
+                tag: 'WINTER',
+                category: 'headwear',
+                price: 5690,
+                oldPrice: null,
+                size: 'ONE SIZE',
+                stock: 2,
+                status: 'instock',
+                images: [
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B0%D0%BB%D0%B0%D0%BA%D0%BB%D0%B0%D0%B2%D0%B0%20%D1%81%20%D0%BE%D1%82%D1%80%D0%B0%D0%B6%D0%B0%D1%8E%D1%89%D0%B8%D0%BC%20%D0%BE%D0%B2%D0%B0%D0%BB%D0%BE%D0%BC.png'
+                ],
+                desc: 'Технологичная чёрная балаклава Nike Nocta со светоотражающим кантом и сетчатой вставкой для свободного дыхания.'
+            },
+            {
+                id: 'corteiz-beanie',
+                brand: 'CORTEIZ RTW',
+                name: 'Шапка Corteiz',
+                tag: 'SALE -50%',
+                category: 'headwear',
+                price: 2490,
+                oldPrice: 4980,
+                size: 'ONE SIZE',
+                stock: 1,
+                status: 'instock',
+                images: [
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B0%D0%BF%D0%BA%D0%B0%20%D1%81%20%D0%B1%D0%B5%D0%BB%D0%BE%D0%B9%20%D0%B2%D1%8F%D0%B7%D1%8C%D1%8E%20%C2%ABCratz%C2%BB.png'
+                ],
+                desc: 'Плотная жаккардовая шапка без отворота в контрастном чёрно-белом исполнении. Держит форму и не растягивается.'
+            },
+            {
+                id: 'mea-culpa-beanie',
+                brand: 'MEA CULPA',
+                name: 'Шапка Mea Culpa',
+                tag: 'SALE -50%',
+                category: 'headwear',
+                price: 2490,
+                oldPrice: 4980,
+                size: 'ONE SIZE',
+                stock: 1,
+                status: 'instock',
+                images: [
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B0%D0%BF%D0%BA%D0%B0%20%D1%81%20%D0%BD%D0%B0%D0%B4%D0%BF%D0%B8%D1%81%D1%8C%D1%8E%20mel%20CULPA.png'
+                ],
+                desc: 'Культовая шапка-бини с фирменной вязкой по всей окружности. Мягкая акрилово-хлопковая нить для ежедневной носки.'
+            },
+            {
+                id: 'stussy-beanie',
+                brand: 'STÜSSY',
+                name: 'Stussy White Edition Only',
+                tag: 'SALE -50%',
+                category: 'headwear',
+                price: 2490,
+                oldPrice: 4980,
+                size: 'ONE SIZE (Только белый)',
+                stock: 1,
+                status: 'instock',
+                images: [
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D1%81%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D1%8B%D0%B5%20%D1%88%D0%B0%D0%BF%D0%BA%D0%B8%20Stussy_upscayl_4x_high-fidelity-4x.png'
+                ],
+                desc: 'Контрастная вязаная шапка Stüssy с чётким жаккардовым логотипом. Чёрного цвета нет в наличии — остался только белый вариант (White Edition Only).'
+            },
+            {
+                id: 'patagonia-ushanka',
+                brand: 'PATAGONIA ARCHIVE',
+                name: 'Patagonia',
+                tag: 'PRE ORDER',
+                category: 'headwear',
+                price: 6990,
+                oldPrice: null,
+                size: 'ONE SIZE',
+                stock: 0,
+                status: 'preorder',
+                images: [
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%B5%D1%85%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%83%D1%88%D0%B0%D0%BD%D0%BA%D0%B0%20%D1%81%20%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%D0%BE%D0%BC%20Patagonia.png'
+                ],
+                desc: 'Утеплённая чёрная шапка-ушанка с густым эко-мехом и фирменным патчем Patagonia. Доступна к оформлению по предзаказу в Актобе.'
+            },
+            {
+                id: 'chrome-hearts-beanie',
+                brand: 'CHROME HEARTS',
+                name: 'Chrome Hearts',
+                tag: 'НЕДОСТУПЕН',
+                category: 'headwear',
+                price: 0,
+                oldPrice: null,
+                size: 'ONE SIZE',
+                stock: 0,
+                status: 'soldout',
+                images: [
+                    'https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%9A%D1%80%D0%B5%D0%BC%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B8%20%D1%87%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D1%8B%D0%B5%20%D1%88%D0%B0%D0%BF%D0%BA%D0%B8_upscayl_4x_high-fidelity-4x.png'
+                ],
+                desc: 'Вязаная шапка с готическими крестами и фирменной вышивкой. Позиция временно недоступна.'
+            }
+        ];
+
+        const DELIVERY_FEES = {
+            center: 500,
+            old: 700,
+            suburb: 1000
+        };
+
+        const PROMOS = {
+            ATLAS10: { type: 'percent', value: 10, label: 'Скидка 10% по коду ATLAS10' },
+            AKTOBE: { type: 'fixed', value: 1500, label: 'Скидка 1 500 ₸ для Актобе' }
+        };
+
+        // --- 2. APPLICATION STATE ---
+        const state = {
+            category: 'all',
+            search: '',
+            cart: loadSavedCart(),
+            promoCode: null,
+            deliveryMethod: 'standard'
+        };
+
+        let cardStaggerObserver = null;
+        let modalTransitionLock = false;
+        let cartTransitionLock = false;
+        let isSubmittingOrder = false;
+
+        function setBodyScrollLock(locked) {
+            document.body.classList.toggle('modal-lock', locked);
+        }
+
+        function loadSavedCart() {
+            try {
+                const raw = localStorage.getItem('atlas_store_cart_v2');
+                return raw ? JSON.parse(raw) : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem('atlas_store_cart_v2', JSON.stringify(state.cart));
+            } catch (_) {}
+        }
+
+        function formatPrice(num) {
+            return `${Number(num || 0).toLocaleString('ru-RU')} ₸`;
+        }
+
+        // Fast Responsive WebP CDN helper with direct fallback
+        function getOptimizedImg(rawUrl, width, height, quality) {
+            if (!rawUrl) return '';
+            return `https://wsrv.nl/?url=${encodeURIComponent(rawUrl)}&w=${width}&h=${height}&fit=cover&output=webp&q=${quality}`;
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            if (!box || !text) return;
+            text.textContent = msg;
+            box.classList.remove('opacity-0');
+            box.classList.add('opacity-100');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        function copyPromoQuick(code) {
             const el = document.createElement('textarea');
-            el.value = phone;
+            el.value = code;
             el.style.position = 'fixed';
             el.style.opacity = '0';
             document.body.appendChild(el);
             el.select();
             try { document.execCommand('copy'); } catch (_) {}
             document.body.removeChild(el);
+            showToast(`Промокод ${code} скопирован`);
+        }
 
-            const lbl = document.getElementById('phone-btn-text');
-            if (lbl) {
-                lbl.textContent = 'Скопировано!';
-                setTimeout(() => { lbl.textContent = '+7 706 444-94-57'; }, 2000);
+        // --- 3. CATALOG FILTERING & RENDERING ---
+        function setCategoryFilter(cat) {
+            state.category = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                const active = btn.dataset.cat === cat;
+                btn.className = active
+                    ? 'cat-pill btn-tactile shrink-0 px-4 py-2.5 rounded-xl bg-white text-black font-bold text-xs uppercase tracking-wider'
+                    : 'cat-pill btn-tactile shrink-0 px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/12 text-white/75 hover:text-white font-semibold text-xs uppercase tracking-wider';
+            });
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const input = document.getElementById('search-input');
+            state.search = input ? input.value.trim().toLowerCase() : '';
+
+            const filtered = PRODUCTS.filter(p => {
+                if (state.category === 'instock' && p.status !== 'instock') return false;
+                if (state.category === 'apparel' && p.category !== 'apparel') return false;
+                if (state.category === 'headwear' && p.category !== 'headwear') return false;
+                if (state.category === 'preorder' && p.status !== 'preorder') return false;
+
+                if (state.search) {
+                    const haystack = `${p.name} ${p.brand} ${p.tag || ''} ${p.desc}`.toLowerCase();
+                    if (!haystack.includes(state.search)) return false;
+                }
+                return true;
+            });
+
+            const counter = document.getElementById('results-counter');
+            if (counter) counter.textContent = `Показано: ${filtered.length} из ${PRODUCTS.length}`;
+
+            renderCatalog(filtered);
+        }
+
+        function renderCatalog(list) {
+            const grid = document.getElementById('products-grid');
+            if (!grid) return;
+
+            if (!list.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center rounded-3xl border border-white/10 bg-[#0B0B0D]">
+                        <p class="font-editorial font-extrabold text-xl uppercase text-white">Ничего не найдено</p>
+                        <p class="text-xs text-white/50 mt-2">Попробуйте сбросить фильтр или изменить запрос</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map((p, index) => {
+                const isSoldOut = p.status === 'soldout';
+                const isPreorder = p.status === 'preorder';
+                const webpSrc = getOptimizedImg(p.images[0], 600, 750, 82);
+                const priorityAttr = index < 2 ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
+
+                let badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/20 font-mono text-[10px] font-bold uppercase text-white">${p.tag || `В наличии • ${p.stock} шт`}</span>`;
+                if (p.tag && p.tag.includes('SALE')) {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-rose-500/25 backdrop-blur-md border border-rose-400/45 font-mono text-[10px] font-bold uppercase text-rose-200">${p.tag}</span>`;
+                } else if (isPreorder) {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-amber-400/20 backdrop-blur-md border border-amber-300/40 font-mono text-[10px] font-bold uppercase text-amber-200">Pre Order • Предзаказ</span>`;
+                } else if (isSoldOut) {
+                    badgeHtml = `<span class="px-2.5 py-1 rounded-lg bg-black/80 backdrop-blur-md border border-white/15 font-mono text-[10px] font-bold uppercase text-white/45">Недоступен</span>`;
+                }
+
+                return `
+                    <article class="editorial-card rounded-[26px] overflow-hidden flex flex-col justify-between group ${isSoldOut ? 'opacity-65' : ''}" data-stagger-idx="${index}">
+                        <div>
+                            <!-- Full-bleed Editorial Image Container with Skeleton -->
+                            <div onclick="openProductModal('${p.id}')" class="relative aspect-[4/5] w-full photo-skeleton overflow-hidden cursor-pointer">
+                                <img src="${webpSrc}"
+                                     onload="this.style.opacity='1';this.parentElement.classList.remove('photo-skeleton')"
+                                     onerror="this.onerror=null;this.src='${p.images[0]}';this.style.opacity='1';this.parentElement.classList.remove('photo-skeleton')"
+                                     alt="${p.name}"
+                                     width="600"
+                                     height="750"
+                                     style="opacity: 0;"
+                                     ${priorityAttr}
+                                     class="product-photo w-full h-full object-cover ${isSoldOut ? 'grayscale' : ''}">
+
+                                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                                    ${badgeHtml}
+                                    <span class="px-2 py-1 rounded-lg bg-black/70 backdrop-blur-md font-mono text-[10px] text-white/85">${p.size}</span>
+                                </div>
+                            </div>
+
+                            <!-- Typography & Price Block -->
+                            <div onclick="openProductModal('${p.id}')" class="p-5 pb-3 cursor-pointer space-y-1.5">
+                                <p class="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45 truncate">${p.brand}</p>
+                                <h3 class="font-bold text-base sm:text-[17px] text-white leading-snug line-clamp-1">${p.name}</h3>
+                                <div class="flex items-baseline gap-2.5 pt-1">
+                                    <span class="font-editorial font-extrabold text-xl text-white tabular-nums">${isSoldOut ? 'Недоступен' : formatPrice(p.price)}</span>
+                                    ${p.oldPrice && !isSoldOut ? `<span class="font-mono text-xs text-white/35 line-through tabular-nums">${formatPrice(p.oldPrice)}</span>` : ''}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Action Bar -->
+                        <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                            ${isSoldOut
+                                ? `<button type="button" disabled class="w-full py-3 rounded-xl bg-white/[0.04] border border-white/10 font-mono text-[11px] uppercase tracking-wider text-white/35 cursor-not-allowed">Недоступен</button>`
+                                : isPreorder
+                                    ? `<a href="https://wa.me/77064449457?text=${encodeURIComponent(`Здравствуйте! Хочу оформить предзаказ на ${p.name} (${formatPrice(p.price)})`)}" target="_blank" rel="noopener noreferrer" class="btn-tactile w-full py-3 rounded-xl border border-amber-300/35 bg-amber-400/10 hover:bg-amber-400/20 font-bold text-xs uppercase tracking-wider text-amber-200 flex items-center justify-center gap-2"><i class="ph-fill ph-whatsapp-logo text-sm"></i><span>По предзаказу</span></a>`
+                                    : `<button type="button" onclick="addToCart('${p.id}')" class="btn-tactile flex-1 py-3 rounded-xl bg-white text-black font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2"><i class="ph-bold ph-plus text-sm"></i><span>В корзину</span></button>
+                                       <button type="button" onclick="openProductModal('${p.id}')" aria-label="Подробнее" class="btn-tactile w-11 h-11 rounded-xl border border-white/15 bg-white/[0.04] hover:bg-white/[0.12] text-white flex items-center justify-center"><i class="ph-bold ph-arrows-out-simple text-base"></i></button>`
+                            }
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            observeCardStagger();
+        }
+
+        function observeCardStagger() {
+            const cards = document.querySelectorAll('#products-grid .editorial-card');
+            if (!cards.length) return;
+
+            if (cardStaggerObserver) {
+                cardStaggerObserver.disconnect();
+            }
+
+            if (!('IntersectionObserver' in window)) {
+                cards.forEach(c => c.classList.add('is-visible'));
+                return;
+            }
+
+            cardStaggerObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const card = entry.target;
+                        const idx = Number(card.dataset.staggerIdx || 0) % 4;
+                        setTimeout(() => {
+                            card.classList.add('is-visible');
+                        }, idx * 75);
+                        obs.unobserve(card);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+            cards.forEach(card => cardStaggerObserver.observe(card));
+        }
+
+        // --- 4. PRODUCT QUICK VIEW MODAL ---
+        function openProductModal(id) {
+            if (modalTransitionLock) return;
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+
+            modalTransitionLock = true;
+            setTimeout(() => { modalTransitionLock = false; }, 350);
+
+            const mainImg = document.getElementById('modal-main-img');
+            mainImg.style.opacity = '0';
+            mainImg.onload = () => { mainImg.style.opacity = '1'; };
+            mainImg.style.transform = '';
+            mainImg.src = getOptimizedImg(p.images[0], 1200, 1500, 86);
+            mainImg.onerror = () => { mainImg.src = p.images[0]; mainImg.style.opacity = '1'; };
+            mainImg.alt = p.name;
+
+            const thumbsBox = document.getElementById('modal-thumbs');
+            if (p.images.length > 1) {
+                thumbsBox.classList.remove('hidden');
+                thumbsBox.classList.add('flex');
+                thumbsBox.innerHTML = p.images.map((imgUrl, i) => {
+                    const needsFlip = p.id === 'essentials-hoodie' && i === 1;
+                    return `
+                    <button type="button" onclick="switchModalPhoto('${imgUrl}', this, ${needsFlip})"
+                            class="modal-thumb-btn w-14 h-16 rounded-xl overflow-hidden border transition-all duration-300 ${i === 0 ? 'border-white scale-105' : 'border-white/20 opacity-70 hover:opacity-100'}">
+                        <img src="${getOptimizedImg(imgUrl, 160, 200, 75)}" onerror="this.src='${imgUrl}'" style="${needsFlip ? 'transform: rotate(-90deg) scale(1.25);' : ''}" class="w-full h-full object-cover">
+                    </button>
+                `;
+                }).join('');
+            } else {
+                thumbsBox.classList.add('hidden');
+                thumbsBox.classList.remove('flex');
+            }
+
+            document.getElementById('modal-brand').textContent = p.brand;
+            document.getElementById('modal-title').textContent = p.name;
+            document.getElementById('modal-price').textContent = p.status === 'soldout' ? 'Недоступен' : formatPrice(p.price);
+
+            const oldEl = document.getElementById('modal-old-price');
+            if (p.oldPrice && p.status !== 'soldout') {
+                oldEl.textContent = formatPrice(p.oldPrice);
+                oldEl.classList.remove('hidden');
+            } else {
+                oldEl.classList.add('hidden');
+            }
+
+            document.getElementById('modal-desc').textContent = p.desc;
+            document.getElementById('modal-size').textContent = p.size;
+            document.getElementById('modal-stock').textContent = p.status === 'instock'
+                ? `${p.stock} шт. в Актобе`
+                : (p.status === 'preorder' ? 'По предзаказу' : 'Недоступен');
+
+            const statusBadge = document.getElementById('modal-status-badge');
+            const addBtn = document.getElementById('modal-add-btn');
+
+            if (p.status === 'instock') {
+                statusBadge.textContent = p.tag || 'В наличии';
+                statusBadge.className = p.tag && p.tag.includes('SALE')
+                    ? 'font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-200 border border-rose-400/35'
+                    : 'font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+                addBtn.disabled = false;
+                addBtn.className = 'btn-tactile w-full py-4 rounded-2xl bg-white text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2';
+                addBtn.innerHTML = '<i class="ph-bold ph-shopping-bag text-base"></i><span>Добавить в корзину</span>';
+                addBtn.onclick = () => {
+                    addToCart(p.id);
+                    closeProductModal();
+                };
+            } else if (p.status === 'preorder') {
+                statusBadge.textContent = 'Pre Order • По предзаказу';
+                statusBadge.className = 'font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-400/15 text-amber-200 border border-amber-300/35';
+                addBtn.disabled = false;
+                addBtn.className = 'btn-tactile w-full py-4 rounded-2xl bg-amber-300 text-black font-extrabold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2';
+                addBtn.innerHTML = '<i class="ph-fill ph-whatsapp-logo text-base"></i><span>Оформить предзаказ в WhatsApp</span>';
+                addBtn.onclick = () => {
+                    window.open(`https://wa.me/77064449457?text=${encodeURIComponent(`Здравствуйте! Хочу оформить предзаказ на ${p.name} (${formatPrice(p.price)})`)}`, '_blank');
+                };
+            } else {
+                statusBadge.textContent = 'Недоступен';
+                statusBadge.className = 'font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md bg-white/10 text-white/45';
+                addBtn.disabled = true;
+                addBtn.className = 'w-full py-4 rounded-2xl bg-white/10 text-white/35 font-bold text-xs uppercase tracking-wider cursor-not-allowed';
+                addBtn.innerHTML = '<span>Недоступен</span>';
+                addBtn.onclick = null;
+            }
+
+            document.getElementById('modal-wa-link').href =
+                `https://wa.me/77064449457?text=${encodeURIComponent(`Здравствуйте! Подскажите по товару: ${p.name} (${formatPrice(p.price)})`)}`;
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setBodyScrollLock(true);
+            requestAnimationFrame(() => {
+                modal.classList.add('is-open');
+            });
+        }
+
+        function switchModalPhoto(rawUrl, btnEl, flipVertical = false) {
+            const mainImg = document.getElementById('modal-main-img');
+            mainImg.style.opacity = '0.25';
+            setTimeout(() => {
+                mainImg.style.transform = flipVertical ? 'rotate(-90deg) scale(1.25)' : '';
+                mainImg.src = getOptimizedImg(rawUrl, 1200, 1500, 86);
+                mainImg.onerror = () => { mainImg.src = rawUrl; mainImg.style.opacity = '1'; };
+                mainImg.onload = () => { mainImg.style.opacity = '1'; };
+            }, 140);
+
+            if (btnEl) {
+                document.querySelectorAll('.modal-thumb-btn').forEach(b => {
+                    b.className = 'modal-thumb-btn w-14 h-16 rounded-xl overflow-hidden border transition-all duration-300 border-white/20 opacity-70 hover:opacity-100';
+                });
+                btnEl.className = 'modal-thumb-btn w-14 h-16 rounded-xl overflow-hidden border transition-all duration-300 border-white scale-105';
             }
         }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('is-open');
+            setBodyScrollLock(false);
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 340);
+        }
+
+        // --- 5. CART, PROMOS & CHECKOUT ---
+        function addToCart(productId) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (!p || p.status !== 'instock' || p.stock <= 0) return;
+
+            const existing = state.cart.find(item => item.id === productId);
+            if (existing) {
+                if (existing.qty >= p.stock) {
+                    showToast(`Максимум в наличии: ${p.stock} шт.`);
+                    return;
+                }
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id: p.id, qty: 1 });
+            }
+
+            saveCart();
+            updateHeaderBadge(true);
+            renderCartDrawer();
+            showToast(`${p.name} в корзине`);
+        }
+
+        function changeCartQty(productId, delta) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            const idx = state.cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+
+            const nextQty = state.cart[idx].qty + delta;
+            if (nextQty <= 0) {
+                state.cart.splice(idx, 1);
+            } else if (p && nextQty > p.stock) {
+                showToast(`На складе всего ${p.stock} шт.`);
+                return;
+            } else {
+                state.cart[idx].qty = nextQty;
+            }
+
+            saveCart();
+            updateHeaderBadge(true);
+            renderCartDrawer();
+        }
+
+        function updateHeaderBadge(animate = false) {
+            const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const badge = document.getElementById('header-cart-count');
+            if (badge) {
+                badge.textContent = String(count);
+                if (animate) {
+                    badge.classList.remove('num-pop');
+                    void badge.offsetWidth;
+                    badge.classList.add('num-pop');
+                }
+            }
+        }
+
+        function openCartDrawer() {
+            if (cartTransitionLock) return;
+            cartTransitionLock = true;
+            setTimeout(() => { cartTransitionLock = false; }, 400);
+
+            renderCartDrawer();
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('flex');
+            setBodyScrollLock(true);
+            requestAnimationFrame(() => {
+                drawer.classList.add('is-open');
+            });
+        }
+
+        function closeCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.remove('is-open');
+            setBodyScrollLock(false);
+            setTimeout(() => {
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
+            }, 400);
+        }
+
+        function setDeliveryMethod(method) {
+            state.deliveryMethod = method;
+            document.querySelectorAll('.del-btn').forEach(btn => {
+                const active = btn.dataset.del === method;
+                btn.className = active
+                    ? 'del-btn btn-tactile py-2.5 px-2 rounded-xl bg-white text-black font-bold text-[11px] uppercase'
+                    : 'del-btn btn-tactile py-2.5 px-2 rounded-xl bg-white/[0.05] border border-white/12 text-white/75 font-semibold text-[11px] uppercase';
+            });
+
+            const addrFields = document.getElementById('delivery-address-fields');
+            const zoneSel = document.getElementById('zone-select');
+            if (addrFields) {
+                addrFields.classList.toggle('hidden', method === 'pickup');
+            }
+            if (zoneSel) {
+                zoneSel.classList.toggle('hidden', method !== 'standard');
+            }
+            updateCartSummary();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input');
+            const feedback = document.getElementById('promo-feedback');
+            if (!input || !feedback) return;
+
+            const code = input.value.trim().toUpperCase();
+            feedback.classList.remove('hidden');
+
+            if (PROMOS[code]) {
+                state.promoCode = code;
+                feedback.textContent = `✓ ${PROMOS[code].label}`;
+                feedback.className = 'font-mono text-[11px] text-emerald-400';
+            } else {
+                state.promoCode = null;
+                feedback.textContent = 'Промокод не найден';
+                feedback.className = 'font-mono text-[11px] text-rose-400';
+            }
+            updateCartSummary();
+        }
+
+        function calculateTotals() {
+            let subtotal = 0;
+            let totalQty = 0;
+
+            state.cart.forEach(item => {
+                const p = PRODUCTS.find(x => x.id === item.id);
+                if (p) {
+                    subtotal += p.price * item.qty;
+                    totalQty += item.qty;
+                }
+            });
+
+            let discount = 0;
+            if (state.promoCode && PROMOS[state.promoCode]) {
+                const pr = PROMOS[state.promoCode];
+                discount = pr.type === 'percent'
+                    ? Math.round(subtotal * (pr.value / 100))
+                    : Math.min(subtotal, pr.value);
+            }
+
+            let deliveryFee = 0;
+            let deliveryText = '0 ₸';
+            if (state.deliveryMethod === 'pickup') {
+                deliveryFee = 0;
+                deliveryText = '0 ₸ (Самовывоз)';
+            } else if (state.deliveryMethod === 'express') {
+                deliveryFee = 0;
+                deliveryText = 'По тарифу Яндекс';
+            } else {
+                if (totalQty >= 2) {
+                    deliveryFee = 0;
+                    deliveryText = '0 ₸ (от 2 вещей)';
+                } else {
+                    const zoneKey = document.getElementById('zone-select')?.value || 'center';
+                    deliveryFee = DELIVERY_FEES[zoneKey] || 500;
+                    deliveryText = formatPrice(deliveryFee);
+                }
+            }
+
+            const total = Math.max(0, subtotal - discount + deliveryFee);
+            return { subtotal, discount, deliveryFee, deliveryText, total, totalQty };
+        }
+
+        function updateCartSummary() {
+            const t = calculateTotals();
+            document.getElementById('summary-subtotal').textContent = formatPrice(t.subtotal);
+
+            const discRow = document.getElementById('summary-discount-row');
+            if (t.discount > 0) {
+                discRow.classList.remove('hidden');
+                discRow.classList.add('flex');
+                document.getElementById('summary-discount').textContent = `-${formatPrice(t.discount)}`;
+            } else {
+                discRow.classList.add('hidden');
+                discRow.classList.remove('flex');
+            }
+
+            document.getElementById('summary-delivery').textContent = t.deliveryText;
+            const totalEl = document.getElementById('summary-total');
+            if (totalEl) {
+                totalEl.textContent = formatPrice(t.total);
+                totalEl.classList.remove('num-pop');
+                void totalEl.offsetWidth;
+                totalEl.classList.add('num-pop');
+            }
+        }
+
+        function renderCartDrawer() {
+            const container = document.getElementById('cart-items-container');
+            const checkoutSec = document.getElementById('checkout-section');
+            const footerSec = document.getElementById('cart-footer');
+            if (!container) return;
+
+            if (!state.cart.length) {
+                container.innerHTML = `
+                    <div class="py-16 text-center space-y-3">
+                        <i class="ph-duotone ph-shopping-bag text-4xl text-white/30 inline-block"></i>
+                        <p class="font-editorial font-extrabold text-lg uppercase text-white">Корзина пуста</p>
+                        <p class="text-xs text-white/45">Добавьте вещи из каталога, чтобы оформить заказ</p>
+                    </div>
+                `;
+                checkoutSec.classList.add('hidden');
+                footerSec.classList.add('hidden');
+                return;
+            }
+
+            checkoutSec.classList.remove('hidden');
+            footerSec.classList.remove('hidden');
+
+            container.innerHTML = state.cart.map(item => {
+                const p = PRODUCTS.find(x => x.id === item.id);
+                if (!p) return '';
+                return `
+                    <div class="cart-item-row p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 flex items-center gap-3.5">
+                        <img src="${getOptimizedImg(p.images[0], 160, 200, 75)}"
+                             onerror="this.src='${p.images[0]}'"
+                             alt="${p.name}"
+                             class="w-16 h-20 rounded-xl object-cover bg-black shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <p class="font-mono text-[9px] uppercase text-white/45 truncate">${p.brand}</p>
+                            <h4 class="font-bold text-xs text-white truncate mt-0.5">${p.name}</h4>
+                            <p class="font-mono text-xs font-bold text-white mt-1 tabular-nums">${formatPrice(p.price * item.qty)}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-black/60 border border-white/12 rounded-xl p-1">
+                            <button type="button" onclick="changeCartQty('${p.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-white/10 text-white flex items-center justify-center font-bold">−</button>
+                            <span class="font-mono text-xs font-bold text-white px-1.5 tabular-nums">${item.qty}</span>
+                            <button type="button" onclick="changeCartQty('${p.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-white/10 text-white flex items-center justify-center font-bold">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            updateCartSummary();
+        }
+
+        function submitOrder() {
+            if (isSubmittingOrder) return;
+
+            const errEl = document.getElementById('checkout-error');
+            const name = document.getElementById('customer-name')?.value.trim();
+            const phone = document.getElementById('customer-phone')?.value.trim();
+            const address = document.getElementById('customer-address')?.value.trim();
+
+            if (!name || !phone) {
+                errEl.textContent = 'Укажите ваше имя и номер телефона WhatsApp.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (state.deliveryMethod !== 'pickup' && !address) {
+                errEl.textContent = 'Укажите адрес доставки по Актобе.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            isSubmittingOrder = true;
+            setTimeout(() => { isSubmittingOrder = false; }, 1200);
+
+            const totals = calculateTotals();
+            const orderCode = `ATL-${Math.floor(1000 + Math.random() * 9000)}`;
+
+            const itemsLines = state.cart.map((item, idx) => {
+                const p = PRODUCTS.find(x => x.id === item.id);
+                return `${idx + 1}. ${p.name} (${p.size}) × ${item.qty} — ${formatPrice(p.price * item.qty)}`;
+            }).join('\n');
+
+            const deliveryLabel = state.deliveryMethod === 'pickup'
+                ? 'Самовывоз (Актобе)'
+                : (state.deliveryMethod === 'express' ? `Яндекс Express (${address})` : `Курьер (${address})`);
+
+            // Save order locally for tracking modal
+            try {
+                const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
+                orders[orderCode] = {
+                    code: orderCode,
+                    name,
+                    delivery: deliveryLabel,
+                    total: formatPrice(totals.total),
+                    status: 'Принят в обработку • Менеджер свяжется в WhatsApp',
+                    createdAt: new Date().toLocaleString('ru-RU')
+                };
+                localStorage.setItem('atlas_orders_v2', JSON.stringify(orders));
+            } catch (_) {}
+
+            const waMessage = [
+                `НОВЫЙ ЗАКАЗ ATLAS STORE • #${orderCode}`,
+                ``,
+                itemsLines,
+                ``,
+                `Доставка: ${deliveryLabel}`,
+                totals.discount > 0 ? `Скидка (${state.promoCode}): -${formatPrice(totals.discount)}` : '',
+                `ИТОГО: ${formatPrice(totals.total)}`,
+                ``,
+                `Клиент: ${name} (${phone})`
+            ].filter(Boolean).join('\n');
+
+            // Clear cart after successful order handoff
+            state.cart = [];
+            saveCart();
+            updateHeaderBadge();
+            closeCartDrawer();
+
+            window.open(`https://wa.me/77064449457?text=${encodeURIComponent(waMessage)}`, '_blank');
+            document.getElementById('track-code-input').value = orderCode;
+            openTrackModal();
+            lookupOrder();
+        }
+
+        // --- 6. ORDER TRACKING MODAL ---
+        function openTrackModal() {
+            const modal = document.getElementById('track-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setBodyScrollLock(true);
+            requestAnimationFrame(() => {
+                modal.classList.add('is-open');
+            });
+        }
+
+        function closeTrackModal() {
+            const modal = document.getElementById('track-modal');
+            modal.classList.remove('is-open');
+            setBodyScrollLock(false);
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 340);
+        }
+
+        function lookupOrder() {
+            const code = document.getElementById('track-code-input')?.value.trim().toUpperCase().replace(/^#/, '');
+            const res = document.getElementById('track-result');
+            if (!code || !res) return;
+
+            try {
+                const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
+                const order = orders[code];
+                if (order) {
+                    res.innerHTML = `
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono font-bold text-white">#${order.code}</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px] uppercase">Активен</span>
+                            </div>
+                            <p class="text-white font-semibold">${order.status}</p>
+                            <p class="text-white/50">Получение: ${order.delivery}</p>
+                            <p class="font-mono text-white font-bold">Сумма: ${order.total}</p>
+                        </div>
+                    `;
+                } else {
+                    res.textContent = `Заказ #${code} не найден на этом устройстве. Если вы оформляли его с другого телефона — напишите номер заказа нам в WhatsApp.`;
+                }
+            } catch (_) {
+                res.textContent = 'Не удалось проверить статус.';
+            }
+        }
+
+        // --- 7. LIGHTWEIGHT WINTER SNOW EFFECT ---
+        function initSnowEffect() {
+            const canvas = document.getElementById('snow-canvas');
+            if (!canvas) return;
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const ctx = canvas.getContext('2d', { alpha: true });
+            if (!ctx) return;
+
+            let width = 0;
+            let height = 0;
+            let flakes = [];
+            let rafId = null;
+
+            function resize() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const count = width < 640 ? 28 : (width < 1024 ? 42 : 58);
+                flakes = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 0.9 + Math.random() * 1.9,
+                    vy: 0.35 + Math.random() * 0.75,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.18 + Math.random() * 0.38
+                }));
+            }
+
+            function render() {
+                ctx.clearRect(0, 0, width, height);
+                for (let i = 0; i < flakes.length; i++) {
+                    const f = flakes[i];
+                    f.phase += 0.012;
+                    f.y += f.vy;
+                    f.x += f.vx + Math.sin(f.phase) * 0.22;
+
+                    if (f.y > height + 6) {
+                        f.y = -6;
+                        f.x = Math.random() * width;
+                    }
+                    if (f.x > width + 6) f.x = -6;
+                    if (f.x < -6) f.x = width + 6;
+
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(245, 245, 247, ${f.alpha})`;
+                    ctx.fill();
+                }
+                rafId = requestAnimationFrame(render);
+            }
+
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    if (rafId) cancelAnimationFrame(rafId);
+                    rafId = null;
+                } else if (!rafId) {
+                    rafId = requestAnimationFrame(render);
+                }
+            });
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(resize, 180);
+            }, { passive: true });
+
+            resize();
+            rafId = requestAnimationFrame(render);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeCartDrawer();
+                closeTrackModal();
+            }
+        });
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHeaderBadge();
+            applyFilters();
+            initSnowEffect();
+        });
     </script>
 </body>
 </html>
