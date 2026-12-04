@@ -1926,7 +1926,7 @@
             ].filter(Boolean).join('\n');
 
             // Send directly to Telegram Bot API if configured (with interactive inline buttons + red Cancel button)
-            sendOrderToTelegramBot(tgMessage, orderCode);
+            sendOrderToTelegramBot(tgMessage, orderCode, orderData);
 
             // Clear cart & show designer animated confirmation screen
             state.cart = [];
@@ -2000,75 +2000,75 @@
         }
 
         // Sync live order statuses sent by admin in Telegram Bot (via getUpdates)
-        async function syncOrderStatusFromTelegram(orderCode) {
-            if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId || !orderCode) return null;
+        async function sendOrderToTelegramBot(text, orderCode = '', orderData = null) {
+            // 1. Primary path: Cloudflare Pages Function (/api/notify)
             try {
-                const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/getUpdates?limit=40&allowed_updates=["message","callback_query"]`);
-                if (!res.ok) return null;
-                const data = await res.json();
-                if (!data.ok || !Array.isArray(data.result)) return null;
+                const apiRes = await fetch('/api/notify', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ orderCode, text, orderData })
+                });
+                if (apiRes.ok) return true;
+            } catch (_) {}
 
-                const cleanCode = orderCode.toUpperCase();
-                let latestOverride = null;
+            // 2. Fallback path: Direct Telegram Bot API
+            if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId) return false;
+            const endpoint = `https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`;
 
-                for (const upd of data.result) {
-                    // 1. Check inline button presses (callback_query)
-                    if (upd.callback_query && String(upd.callback_query.from?.id) === String(TELEGRAM_CONFIG.chatId)) {
-                        const cbData = upd.callback_query.data || '';
-                        if (cbData.startsWith(`st|${cleanCode}|`)) {
-                            const [, , stageStr, label] = cbData.split('|');
-                            const stage = Number(stageStr);
-                            latestOverride = {
-                                stage,
-                                label,
-                                cancelled: stage === -1,
-                                updatedAt: new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-                            };
-                        }
-                    }
+            const replyMarkup = orderCode ? {
+                inline_keyboard: [
+                    [
+                        { text: '📦 Сборка заказа', callback_data: `st|${orderCode}|2|Сборка заказа на складе` },
+                        { text: '🛵 В пути', callback_data: `st|${orderCode}|3|Заказ в пути по Актобе` }
+                    ],
+                    [
+                        { text: '✅ Выдан / Доставлен', callback_data: `st|${orderCode}|4|Заказ успешно вручён` }
+                    ],
+                    [
+                        { text: '❌ Отменить заказ', callback_data: `st|${orderCode}|-1|Заказ отменён`, style: 'danger' }
+                    ]
+                ]
+            } : undefined;
 
-                    // 2. Check manual admin commands: /status ATL-XXXX <text> or /cancel ATL-XXXX
-                    if (upd.message && String(upd.message.chat?.id) === String(TELEGRAM_CONFIG.chatId)) {
-                        const msgText = (upd.message.text || '').trim();
-                        const statusMatch = msgText.match(new RegExp(`^/status(?:@\\w+)?\\s+#?${cleanCode}\\s+(.+)$`, 'i'));
-                        if (statusMatch) {
-                            const customLabel = statusMatch[1].trim();
-                            const lower = customLabel.toLowerCase();
-                            let stage = 2;
-                            let cancelled = false;
-                            if (/отмен|cancel|возврат/.test(lower)) { stage = -1; cancelled = true; }
-                            else if (/доставлен|выдан|вручен|завершен|готов/.test(lower)) { stage = 4; }
-                            else if (/пути|курьер|едет|выехал|доставк|яндекс/.test(lower)) { stage = 3; }
-                            latestOverride = {
-                                stage,
-                                label: customLabel,
-                                cancelled,
-                                updatedAt: new Date(upd.message.date * 1000).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-                            };
+            const payload = {
+                chat_id: TELEGRAM_CONFIG.chatId,
+                text,
+                ...(replyMarkup ? { reply_markup: replyMarkup } : {})
+            };
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (res.ok) return true;
+            } catch (_) {}
+
+            return false;
+        }
+
+        // Sync live order statuses from Cloudflare Pages Function (/api/telegram?code=ATL-XXXX)
+        async function syncOrderStatusFromTelegram(orderCode) {
+            if (!orderCode) return null;
+            const cleanCode = orderCode.toUpperCase();
+
+            try {
+                const apiRes = await fetch(`/api/telegram?code=${encodeURIComponent(cleanCode)}`);
+                if (apiRes.ok) {
+                    const data = await apiRes.json();
+                    if (data.ok && data.status) {
+                        const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
+                        if (orders[cleanCode]) {
+                            orders[cleanCode].tgStatus = data.status;
+                            localStorage.setItem('atlas_orders_v2', JSON.stringify(orders));
                         }
-                        const cancelMatch = msgText.match(new RegExp(`^/cancel(?:@\\w+)?\\s+#?${cleanCode}(?:\\s+(.+))?$`, 'i'));
-                        if (cancelMatch) {
-                            latestOverride = {
-                                stage: -1,
-                                label: cancelMatch[1] ? `Отменён: ${cancelMatch[1].trim()}` : 'Заказ отменён',
-                                cancelled: true,
-                                updatedAt: new Date(upd.message.date * 1000).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })
-                            };
-                        }
+                        return data.status;
                     }
                 }
+            } catch (_) {}
 
-                if (latestOverride) {
-                    const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
-                    if (orders[cleanCode]) {
-                        orders[cleanCode].tgStatus = latestOverride;
-                        localStorage.setItem('atlas_orders_v2', JSON.stringify(orders));
-                    }
-                }
-                return latestOverride;
-            } catch (_) {
-                return null;
-            }
+            return null;
         }
 
         function openOrderSuccessModal(orderData, tgMessage) {
@@ -2194,10 +2194,8 @@
                     const liveTgStatus = await syncOrderStatusFromTelegram(code);
                     const activeStatus = liveTgStatus || order.tgStatus || null;
 
-                    const elapsedMins = order.createdTimestamp
-                        ? Math.floor((Date.now() - order.createdTimestamp) / 60000)
-                        : 0;
-                    const currentStage = activeStatus ? activeStatus.stage : (elapsedMins >= 25 ? 3 : (elapsedMins >= 5 ? 2 : 1));
+                    // Default stage is ALWAYS 1 ("Заказ оформлен") until admin advances it in Telegram
+                    const currentStage = activeStatus ? Number(activeStatus.stage || 1) : 1;
                     const isCancelled = activeStatus ? Boolean(activeStatus.cancelled) : false;
                     const step2Done = !isCancelled && currentStage >= 2;
                     const step3Done = !isCancelled && currentStage >= 3;
@@ -2225,8 +2223,39 @@
                            </span>`
                         : `<span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/35 text-emerald-300 font-mono text-[11px] font-bold uppercase inline-flex items-center gap-1.5">
                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                               ${activeStatus ? activeStatus.label : 'В работе'}
+                               ${activeStatus ? activeStatus.label : 'Заказ оформлен'}
                            </span>`;
+
+                    const reviewPromptHtml = step4Done
+                        ? `
+                            <div class="track-stage-card p-5 rounded-3xl bg-gradient-to-br from-emerald-500/15 via-white/[0.04] to-transparent border border-emerald-400/35 space-y-3" style="transition-delay: 0.18s;">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-9 h-9 rounded-2xl bg-emerald-400 text-black flex items-center justify-center shrink-0">
+                                        <i class="ph-fill ph-star text-lg"></i>
+                                    </span>
+                                    <div>
+                                        <span class="font-mono text-[10px] uppercase tracking-widest text-emerald-300 block">DELIVERED • СПАСИБО ЗА ПОКУПКУ</span>
+                                        <h4 class="font-editorial font-extrabold text-base uppercase text-white">Заказ доставлен — оставьте отзыв!</h4>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-white/70 leading-relaxed">
+                                    Нам важно ваше мнение о качестве и скорости доставки по Актобе. Поделитесь впечатлением или фото в WhatsApp или Telegram!
+                                </p>
+                                <div class="flex flex-wrap gap-2 pt-1">
+                                    <a href="https://wa.me/77064449457?text=${encodeURIComponent(`Здравствуйте! Оставляю отзыв по заказу #${order.code} в ATLAS STORE: `)}" target="_blank" rel="noopener noreferrer"
+                                       class="btn-tactile flex-1 py-2.5 px-3 rounded-xl bg-emerald-400 text-black font-extrabold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5">
+                                        <i class="ph-fill ph-whatsapp-logo text-sm"></i>
+                                        <span>Отзыв в WhatsApp</span>
+                                    </a>
+                                    <a href="https://t.me/${TELEGRAM_CONFIG.managerUsername}?text=${encodeURIComponent(`Здравствуйте! Оставляю отзыв по заказу #${order.code} в ATLAS STORE: `)}" target="_blank" rel="noopener noreferrer"
+                                       class="btn-tactile flex-1 py-2.5 px-3 rounded-xl border border-white/20 bg-white/10 hover:bg-white/15 text-white font-bold text-[11px] uppercase tracking-wider flex items-center justify-center gap-1.5">
+                                        <i class="ph-fill ph-telegram-logo text-sm text-sky-400"></i>
+                                        <span>Отзыв в Telegram</span>
+                                    </a>
+                                </div>
+                            </div>
+                        `
+                        : '';
 
                     res.innerHTML = `
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -2243,6 +2272,8 @@
                                     </div>
                                 </div>
 
+                                ${reviewPromptHtml}
+
                                 <!-- 4-Step Animated Progress Tracker -->
                                 <div class="track-stage-card p-5 sm:p-6 rounded-3xl bg-white/[0.03] border border-white/12 space-y-5" style="transition-delay: 0.14s;">
                                     <div class="flex items-center justify-between">
@@ -2253,20 +2284,20 @@
                                     <div class="relative pl-8 space-y-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-white/15">
                                         <!-- Stage 1 -->
                                         <div class="relative">
-                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full ${isCancelled ? 'bg-rose-500 text-white' : 'bg-emerald-400 text-black'} flex items-center justify-center">
+                                            <span class="${currentStage === 1 && !isCancelled ? 'track-node-active' : ''} absolute -left-8 top-0.5 w-6 h-6 rounded-full ${isCancelled ? 'bg-rose-500 text-white' : 'bg-emerald-400 text-black'} flex items-center justify-center">
                                                 <i class="ph-bold ${isCancelled ? 'ph-x' : 'ph-check'} text-xs"></i>
                                             </span>
-                                            <p class="font-bold text-sm text-white">${isCancelled ? activeStatus.label : '1. Заказ оформлен и передан в Telegram'}</p>
-                                            <p class="text-xs text-white/55 mt-0.5">${isCancelled ? 'Если заказ отменён по ошибке — свяжитесь с менеджером ниже.' : `Заявка зафиксирована в системе ATLAS STORE (${order.createdAt}).`}</p>
+                                            <p class="font-bold text-sm text-white">${isCancelled ? activeStatus.label : '1. Заказ оформлен'}</p>
+                                            <p class="text-xs text-white/55 mt-0.5">${isCancelled ? 'Если заказ отменён по ошибке — свяжитесь с менеджером ниже.' : `Заказ принят и ожидает подтверждения менеджера (${order.createdAt}).`}</p>
                                         </div>
 
                                         <!-- Stage 2 -->
                                         <div class="relative ${isCancelled ? 'opacity-40' : ''}">
-                                            <span class="${currentStage === 2 ? 'track-node-active' : ''} absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step2Done ? 'bg-emerald-400 text-black' : 'bg-[#0B0B0E] border-2 border-emerald-400 text-emerald-400'} flex items-center justify-center">
-                                                <i class="ph-bold ${step2Done ? 'ph-check' : 'ph-circles-four'} text-xs"></i>
+                                            <span class="${currentStage === 2 ? 'track-node-active' : ''} absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step2Done ? 'bg-emerald-400 text-black' : 'bg-white/10 border border-white/25 text-white/50'} flex items-center justify-center">
+                                                <i class="ph-bold ${step2Done ? 'ph-check' : 'ph-package'} text-xs"></i>
                                             </span>
-                                            <p class="font-bold text-sm text-white">2. Проверка наличия и сборка на складе</p>
-                                            <p class="text-xs text-white/55 mt-0.5">Менеджер проверяет вещь, упаковку и связывается с вами по номеру <span class="font-mono text-white">${order.phone || 'указанному в заказе'}</span>.</p>
+                                            <p class="font-bold text-sm ${step2Done ? 'text-white' : 'text-white/65'}">2. Сборка заказа на складе</p>
+                                            <p class="text-xs text-white/55 mt-0.5">Менеджер увидел заказ, проверяет вещь и готовит упаковку (${order.phone || 'связь по номеру'}).</p>
                                         </div>
 
                                         <!-- Stage 3 -->
@@ -2274,17 +2305,17 @@
                                             <span class="${currentStage === 3 ? 'track-node-active' : ''} absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step3Done ? 'bg-emerald-400 text-black' : 'bg-white/10 border border-white/25 text-white/50'} flex items-center justify-center">
                                                 <i class="ph-bold ph-moped text-xs"></i>
                                             </span>
-                                            <p class="font-bold text-sm ${step3Done ? 'text-white' : 'text-white/70'}">3. В пути / передан курьеру или на самовывоз</p>
+                                            <p class="font-bold text-sm ${step3Done ? 'text-white' : 'text-white/65'}">3. В пути</p>
                                             <p class="text-xs text-white/45 mt-0.5">Способ получения: ${order.delivery}</p>
                                         </div>
 
                                         <!-- Stage 4 -->
                                         <div class="relative ${isCancelled ? 'opacity-40' : ''}">
-                                            <span class="absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step4Done ? 'bg-emerald-400 text-black' : 'bg-white/10 border border-white/20 text-white/40'} flex items-center justify-center">
+                                            <span class="${currentStage === 4 ? 'track-node-active' : ''} absolute -left-8 top-0.5 w-6 h-6 rounded-full ${step4Done ? 'bg-emerald-400 text-black' : 'bg-white/10 border border-white/20 text-white/40'} flex items-center justify-center">
                                                 <i class="ph-bold ${step4Done ? 'ph-check' : 'ph-house-line'} text-xs"></i>
                                             </span>
-                                            <p class="font-bold text-sm ${step4Done ? 'text-white' : 'text-white/55'}">4. Вручение заказа</p>
-                                            <p class="text-xs text-white/40 mt-0.5">Доставка по Актобе в день подтверждения.</p>
+                                            <p class="font-bold text-sm ${step4Done ? 'text-white' : 'text-white/55'}">4. Доставлен</p>
+                                            <p class="text-xs text-white/40 mt-0.5">Заказ вручён клиенту.</p>
                                         </div>
                                     </div>
                                 </div>
