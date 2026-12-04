@@ -2054,7 +2054,9 @@
             const cleanCode = orderCode.toUpperCase();
 
             try {
-                const apiRes = await fetch(`/api/telegram?code=${encodeURIComponent(cleanCode)}`);
+                const apiRes = await fetch(`/api/telegram?code=${encodeURIComponent(cleanCode)}&_t=${Date.now()}`, {
+                    cache: 'no-store'
+                });
                 if (apiRes.ok) {
                     const data = await apiRes.json();
                     if (data.ok && data.status) {
@@ -2130,6 +2132,8 @@
         }
 
         // --- 6. ORDER TRACKING MODAL ---
+        let trackAutoRefreshTimer = null;
+
         function openTrackModal() {
             renderRecentOrdersPills();
             const modal = document.getElementById('track-modal');
@@ -2151,7 +2155,18 @@
                         lookupOrder();
                     }
                 } catch (_) {}
+            } else if (input && input.value.trim()) {
+                lookupOrder();
             }
+
+            // Live auto-refresh every 5 seconds while tracking screen is open
+            clearInterval(trackAutoRefreshTimer);
+            trackAutoRefreshTimer = setInterval(() => {
+                const trackModal = document.getElementById('track-modal');
+                if (trackModal && trackModal.classList.contains('is-open')) {
+                    lookupOrder(true);
+                }
+            }, 5000);
         }
 
         function renderRecentOrdersPills() {
@@ -2172,6 +2187,8 @@
         }
 
         function closeTrackModal() {
+            clearInterval(trackAutoRefreshTimer);
+            trackAutoRefreshTimer = null;
             const modal = document.getElementById('track-modal');
             modal.classList.remove('is-open');
             setBodyScrollLock(false);
@@ -2181,7 +2198,7 @@
             }, 340);
         }
 
-        async function lookupOrder() {
+        async function lookupOrder(isSilentRefresh = false) {
             const code = document.getElementById('track-code-input')?.value.trim().toUpperCase().replace(/^#/, '');
             const res = document.getElementById('track-result');
             if (!code || !res) return;
@@ -2193,6 +2210,11 @@
                     // Fetch latest status updated via Telegram bot (/status ATL-XXXX or inline buttons)
                     const liveTgStatus = await syncOrderStatusFromTelegram(code);
                     const activeStatus = liveTgStatus || order.tgStatus || null;
+                    const statusFingerprint = activeStatus ? `${activeStatus.stage}|${activeStatus.label}|${activeStatus.updatedAt}` : '1|default';
+                    if (isSilentRefresh && res.dataset.lastFingerprint === statusFingerprint) {
+                        return;
+                    }
+                    res.dataset.lastFingerprint = statusFingerprint;
 
                     // Default stage is ALWAYS 1 ("Заказ оформлен") until admin advances it in Telegram
                     const currentStage = activeStatus ? Number(activeStatus.stage || 1) : 1;
