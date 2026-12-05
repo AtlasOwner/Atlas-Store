@@ -3,20 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-    <title>ATLAS STORE — Streetwear &amp; Headwear Archive • Актобе</title>
-    <meta name="description" content="ATLAS STORE — кураторский streetwear и головные уборы в Актобе: Essentials, Corteiz, Nike Nocta, Stussy, Chrome Hearts, Mea Culpa. В наличии и под заказ.">
+    <title>ATLAS STORE (Атлас Стор) — Интернет-магазин одежды и головных уборов в Актобе</title>
+    <meta name="description" content="ATLAS STORE (Атлас Стор) — интернет-магазин одежды, головных уборов и аксессуаров в Актобе, Казахстан. Essentials, Corteiz, Nike Nocta, Stussy в наличии. Доставка по Актобе.">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="yandex" content="index, follow">
+    <meta name="author" content="ATLAS STORE">
+    <meta name="application-name" content="ATLAS STORE">
     <meta name="theme-color" content="#050505">
+
+    <!-- Local GEO Signals (Aktobe, Kazakhstan) -->
+    <meta name="geo.region" content="KZ-AKT">
+    <meta name="geo.placename" content="Aktobe, Kazakhstan">
+    <meta name="geo.position" content="50.2839;57.1670">
+    <meta name="ICBM" content="50.2839, 57.1670">
+
+    <!-- Canonical & Hreflang -->
     <link rel="canonical" href="https://atlasaktobe.store/">
+    <link rel="alternate" hreflang="ru-KZ" href="https://atlasaktobe.store/">
+    <link rel="alternate" hreflang="x-default" href="https://atlasaktobe.store/">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="ATLAS STORE — Streetwear Archive • Актобе">
-    <meta property="og:description" content="Кураторская селекция Essentials, Corteiz, Nocta, Stussy. В наличии в Актобе, бесплатная доставка от 2 позиций.">
-    <meta property="og:image" content="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
+    <meta property="og:site_name" content="ATLAS STORE">
+    <meta property="og:title" content="ATLAS STORE (Атлас Стор) — Магазин одежды и головных уборов в Актобе">
+    <meta property="og:description" content="Официальный интернет-магазин ATLAS STORE (Атлас Стор) в Актобе: худи и брюки Essentials, шапки Corteiz, Mea Culpa, Stussy, балаклавы Nike Nocta. В наличии и с доставкой по Актобе.">
+    <meta property="og:url" content="https://atlasaktobe.store/">
+    <meta property="og:locale" content="ru_KZ">
     <meta property="og:type" content="website">
+    <meta property="og:image" content="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
+    <meta property="og:image:alt" content="ATLAS STORE (Атлас Стор) — интернет-магазин одежды и головных уборов в Актобе">
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="ATLAS STORE (Атлас Стор) — Одежда и головные уборы в Актобе">
+    <meta name="twitter:description" content="Кураторская селекция Essentials, Corteiz, Nike Nocta, Stussy в Актобе, Казахстан. Доставка в день заказа и самовывоз.">
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
-    <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
+    <link rel="shortcut icon" href="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png">
 
     <!-- Editorial Fashion Typography: Syne + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,20 +74,329 @@
         };
     </script>
 
-    <!-- Schema.org Structured Data -->
+    <!-- Schema.org Structured Data (@graph: Organization, OnlineStore, WebSite, BreadcrumbList, Product Catalog, FAQPage) -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "ClothingStore",
-      "name": "ATLAS STORE",
-      "url": "https://atlasaktobe.store/",
-      "logo": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png",
-      "telephone": "+77064449457",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Актобе",
-        "addressCountry": "KZ"
-      }
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://atlasaktobe.store/#organization",
+          "name": "ATLAS STORE",
+          "alternateName": [
+            "Atlas Store",
+            "Атлас Стор",
+            "Atlas Store Aktobe",
+            "Атлас Стор Актобе",
+            "Atlas Aktobe"
+          ],
+          "url": "https://atlasaktobe.store/",
+          "logo": {
+            "@type": "ImageObject",
+            "@id": "https://atlasaktobe.store/#logo",
+            "url": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png",
+            "contentUrl": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png",
+            "caption": "ATLAS STORE"
+          },
+          "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png",
+          "description": "ATLAS STORE (Атлас Стор) — интернет-магазин одежды, головных уборов и аксессуаров в Актобе, Казахстан. Кураторская подборка streetwear в наличии и под заказ с доставкой по городу.",
+          "telephone": "+77064449457",
+          "areaServed": {
+            "@type": "City",
+            "name": "Aktobe",
+            "alternateName": "Актобе",
+            "containedInPlace": {
+              "@type": "Country",
+              "name": "Kazakhstan",
+              "alternateName": "Казахстан"
+            }
+          },
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+77064449457",
+              "contactType": "customer service",
+              "areaServed": "KZ",
+              "availableLanguage": ["Russian", "Kazakh"]
+            }
+          ],
+          "sameAs": [
+            "https://t.me/stocktonproduction",
+            "https://wa.me/77064449457"
+          ]
+        },
+        {
+          "@type": "OnlineStore",
+          "@id": "https://atlasaktobe.store/#store",
+          "name": "ATLAS STORE",
+          "alternateName": [
+            "Atlas Store",
+            "Атлас Стор",
+            "Atlas Store Aktobe",
+            "Атлас Стор Актобе"
+          ],
+          "url": "https://atlasaktobe.store/",
+          "logo": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png",
+          "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png",
+          "description": "Интернет-магазин одежды, головных уборов и аксессуаров ATLAS STORE (Атлас Стор) в Актобе, Казахстан. В наличии худи и брюки Essentials, шапки Corteiz, Mea Culpa, Stussy, балаклавы Nike Nocta.",
+          "telephone": "+77064449457",
+          "currenciesAccepted": "KZT",
+          "priceRange": "2490-13490 KZT",
+          "parentOrganization": {
+            "@id": "https://atlasaktobe.store/#organization"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Актобе",
+            "addressRegion": "Актюбинская область",
+            "addressCountry": "KZ"
+          },
+          "areaServed": {
+            "@type": "City",
+            "name": "Aktobe",
+            "alternateName": "Актобе",
+            "containedInPlace": {
+              "@type": "Country",
+              "name": "Kazakhstan"
+            }
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://atlasaktobe.store/#website",
+          "url": "https://atlasaktobe.store/",
+          "name": "ATLAS STORE",
+          "alternateName": [
+            "Atlas Store",
+            "Атлас Стор",
+            "Atlas Store Aktobe",
+            "Атлас Стор Актобе"
+          ],
+          "inLanguage": "ru-KZ",
+          "publisher": {
+            "@id": "https://atlasaktobe.store/#organization"
+          },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://atlasaktobe.store/?q={search_term_string}#catalog"
+            },
+            "query-input": "required name=search_term_string"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://atlasaktobe.store/#breadcrumbs",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "ATLAS STORE — Главная",
+              "item": "https://atlasaktobe.store/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Каталог одежды и головных уборов в Актобе",
+              "item": "https://atlasaktobe.store/#catalog"
+            }
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "@id": "https://atlasaktobe.store/#catalog",
+          "name": "Каталог ATLAS STORE — одежда и головные уборы в Актобе",
+          "numberOfItems": 7,
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "item": {
+                "@type": "Product",
+                "name": "Essentials Fleece Hoodie",
+                "brand": { "@type": "Brand", "name": "Fear of God Essentials" },
+                "category": "Одежда / Худи",
+                "description": "Плотный футер 480 GSM в оттенке Heather Grey. Объёмный прорезиненный логотип ESSENTIALS на спине и груди, двойной капюшон. В наличии в Актобе.",
+                "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%9F%D1%80%D0%BE%D1%84%D0%B5%D1%81%D1%81%D0%B8%D0%BE%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20flatlay-%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D0%B0%20%D1%81%D0%B5%D1%80%D0%BE%D0%B3%D0%BE%20%D1%85%D1%83%D0%B4%D0%B8%20ESSENTIALS.png",
+                "offers": {
+                  "@type": "Offer",
+                  "url": "https://atlasaktobe.store/#catalog",
+                  "priceCurrency": "KZT",
+                  "price": "13490",
+                  "availability": "https://schema.org/InStock",
+                  "itemCondition": "https://schema.org/NewCondition",
+                  "seller": { "@id": "https://atlasaktobe.store/#organization" }
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "item": {
+                "@type": "Product",
+                "name": "Essentials Fleece Pants",
+                "brand": { "@type": "Brand", "name": "Fear of God Essentials" },
+                "category": "Одежда / Спортивные брюки",
+                "description": "Спортивные брюки из плотного хлопка с мягким начёсом, удлинёнными шнурками и прорезиненным патчем. В наличии в Актобе.",
+                "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A1%D0%B5%D1%80%D1%8B%D0%B5%20%D1%81%D0%BF%D0%BE%D1%80%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5%20%D0%B1%D1%80%D1%8E%D0%BA%D0%B8%20Essentials%20%D0%BD%D0%B0%20%D1%87%D1%91%D1%80%D0%BD%D0%BE%D0%BC%20%D1%84%D0%BE%D0%BD%D0%B5.png",
+                "offers": {
+                  "@type": "Offer",
+                  "url": "https://atlasaktobe.store/#catalog",
+                  "priceCurrency": "KZT",
+                  "price": "12990",
+                  "availability": "https://schema.org/InStock",
+                  "itemCondition": "https://schema.org/NewCondition",
+                  "seller": { "@id": "https://atlasaktobe.store/#organization" }
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "item": {
+                "@type": "Product",
+                "name": "Nike Nocta Reflective Ski Mask",
+                "brand": { "@type": "Brand", "name": "Nike Nocta" },
+                "category": "Головные уборы / Балаклавы",
+                "description": "Технологичная чёрная балаклава Nike Nocta со светоотражающим кантом и сетчатой вставкой для свободного дыхания. В наличии в Актобе.",
+                "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D0%B1%D0%B0%D0%BB%D0%B0%D0%BA%D0%BB%D0%B0%D0%B2%D0%B0%20%D1%81%20%D0%BE%D1%82%D1%80%D0%B0%D0%B6%D0%B0%D1%8E%D1%89%D0%B8%D0%BC%20%D0%BE%D0%B2%D0%B0%D0%BB%D0%BE%D0%BC.png",
+                "offers": {
+                  "@type": "Offer",
+                  "url": "https://atlasaktobe.store/#catalog",
+                  "priceCurrency": "KZT",
+                  "price": "5690",
+                  "availability": "https://schema.org/InStock",
+                  "itemCondition": "https://schema.org/NewCondition",
+                  "seller": { "@id": "https://atlasaktobe.store/#organization" }
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "item": {
+                "@type": "Product",
+                "name": "Шапка Corteiz",
+                "brand": { "@type": "Brand", "name": "Corteiz" },
+                "category": "Головные уборы / Шапки",
+                "description": "Плотная жаккардовая шапка без отворота в контрастном чёрно-белом исполнении. Купить шапку в Актобе с доставкой.",
+                "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B0%D0%BF%D0%BA%D0%B0%20%D1%81%20%D0%B1%D0%B5%D0%BB%D0%BE%D0%B9%20%D0%B2%D1%8F%D0%B7%D1%8C%D1%8E%20%C2%ABCratz%C2%BB.png",
+                "offers": {
+                  "@type": "Offer",
+                  "url": "https://atlasaktobe.store/#catalog",
+                  "priceCurrency": "KZT",
+                  "price": "2490",
+                  "availability": "https://schema.org/InStock",
+                  "itemCondition": "https://schema.org/NewCondition",
+                  "seller": { "@id": "https://atlasaktobe.store/#organization" }
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 5,
+              "item": {
+                "@type": "Product",
+                "name": "Шапка Mea Culpa",
+                "brand": { "@type": "Brand", "name": "Mea Culpa" },
+                "category": "Головные уборы / Шапки",
+                "description": "Шапка-бини с фирменной вязкой по всей окружности из мягкой акрилово-хлопковой нити. В наличии в Актобе.",
+                "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D1%88%D0%B0%D0%BF%D0%BA%D0%B0%20%D1%81%20%D0%BD%D0%B0%D0%B4%D0%BF%D0%B8%D1%81%D1%8C%D1%8E%20mel%20CULPA.png",
+                "offers": {
+                  "@type": "Offer",
+                  "url": "https://atlasaktobe.store/#catalog",
+                  "priceCurrency": "KZT",
+                  "price": "2490",
+                  "availability": "https://schema.org/InStock",
+                  "itemCondition": "https://schema.org/NewCondition",
+                  "seller": { "@id": "https://atlasaktobe.store/#organization" }
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 6,
+              "item": {
+                "@type": "Product",
+                "name": "Stussy White Edition Only",
+                "brand": { "@type": "Brand", "name": "Stüssy" },
+                "category": "Головные уборы / Шапки",
+                "description": "Контрастная вязаная шапка Stüssy с жаккардовым логотипом. В наличии в Актобе в белом цвете.",
+                "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%9A%D0%BE%D0%BD%D1%82%D1%80%D0%B0%D1%81%D1%82%D0%BD%D1%8B%D0%B5%20%D0%B2%D1%8F%D0%B7%D0%B0%D0%BD%D1%8B%D0%B5%20%D1%88%D0%B0%D0%BF%D0%BA%D0%B8%20Stussy_upscayl_4x_high-fidelity-4x.png",
+                "offers": {
+                  "@type": "Offer",
+                  "url": "https://atlasaktobe.store/#catalog",
+                  "priceCurrency": "KZT",
+                  "price": "2490",
+                  "availability": "https://schema.org/InStock",
+                  "itemCondition": "https://schema.org/NewCondition",
+                  "seller": { "@id": "https://atlasaktobe.store/#organization" }
+                }
+              }
+            },
+            {
+              "@type": "ListItem",
+              "position": 7,
+              "item": {
+                "@type": "Product",
+                "name": "Ушанка Patagonia",
+                "brand": { "@type": "Brand", "name": "Patagonia" },
+                "category": "Головные уборы / Ушанки",
+                "description": "Утеплённая чёрная шапка-ушанка с густым эко-мехом и фирменным патчем Patagonia. Доступна по предзаказу в Актобе.",
+                "image": "https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/%D0%A7%D1%91%D1%80%D0%BD%D0%B0%D1%8F%20%D0%BC%D0%B5%D1%85%D0%BE%D0%B2%D0%B0%D1%8F%20%D1%83%D1%88%D0%B0%D0%BD%D0%BA%D0%B0%20%D1%81%20%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF%D0%BE%D0%BC%20Patagonia.png",
+                "offers": {
+                  "@type": "Offer",
+                  "url": "https://atlasaktobe.store/#catalog",
+                  "priceCurrency": "KZT",
+                  "price": "6990",
+                  "availability": "https://schema.org/PreOrder",
+                  "itemCondition": "https://schema.org/NewCondition",
+                  "seller": { "@id": "https://atlasaktobe.store/#organization" }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://atlasaktobe.store/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Что такое ATLAS STORE (Атлас Стор)?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "ATLAS STORE (Атлас Стор) — официальный интернет-магазин одежды, головных уборов и аксессуаров в Актобе, Казахстан (atlasaktobe.store). В каталоге представлены худи и брюки Essentials, балаклавы Nike Nocta, шапки Corteiz, Mea Culpa, Stussy и Patagonia."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как работает доставка и самовывоз по Актобе?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Самовывоз в Актобе всегда бесплатный. Курьерская доставка по городу стоит от 500 ₸ (Центр, 11–12 мкр, Батыс-2 — 500 ₸; Старый город, Жилгородок, Москва — 700 ₸; Пригород, Заречный, Каргалинское — 1 000 ₸). При заказе от 2 любых позиций доставка по Актобе бесплатная. Также доступна срочная отправка через Яндекс Express."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Как оформить и отследить заказ в ATLAS STORE?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Добавьте выбранные товары в корзину на сайте atlasaktobe.store, выберите способ получения и введите контактный номер Казахстана. После подтверждения вы получите персональный номер заказа (ATL-XXXX), по которому можно в реальном времени отслеживать этапы сборки и доставки прямо на сайте."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Можно ли получить замеры и видеообзор перед покупкой?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Да, перед отправкой менеджер ATLAS STORE по запросу в WhatsApp (+7 706 444-94-57) или Telegram (@stocktonproduction) отправляет точные замеры в сантиметрах и живой видеообзор выбранной вещи."
+              }
+            }
+          ]
+        }
+      ]
     }
     </script>
 
@@ -400,7 +736,7 @@
             <a href="#top" class="flex items-center gap-3 group hero-stagger delay-1">
                 <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl overflow-hidden border border-white/25 bg-black shrink-0 transition-transform duration-500 group-hover:scale-105">
                     <img src="https://raw.githubusercontent.com/AtlasOwner/Atlas-Store/main/images/favicon_1.png"
-                         alt="ATLAS STORE"
+                         alt="ATLAS STORE (Атлас Стор)"
                          onerror="this.style.display='none'"
                          class="w-full h-full object-cover">
                 </div>
@@ -411,10 +747,11 @@
             </a>
 
             <!-- Desktop Navigation -->
-            <nav class="hidden md:flex items-center gap-8 font-mono text-xs uppercase tracking-[0.18em] text-white/65">
+            <nav aria-label="Основная навигация" class="hidden md:flex items-center gap-7 font-mono text-xs uppercase tracking-[0.18em] text-white/65">
                 <a href="#catalog" class="relative py-1 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">Каталог</a>
-                <a href="#manifesto" class="relative py-1 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">О селекции</a>
+                <a href="#manifesto" class="relative py-1 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">О магазине</a>
                 <a href="#delivery" class="relative py-1 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">Доставка</a>
+                <a href="#faq" class="relative py-1 hover:text-white transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">Вопросы</a>
                 <button type="button" onclick="openTrackModal()" class="relative py-1 hover:text-white transition-colors uppercase after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-0 after:h-[1px] after:bg-white hover:after:w-full after:transition-all after:duration-300">Трекинг заказа</button>
             </nav>
 
@@ -462,7 +799,7 @@
                         <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white/85 to-white/35">STORE</span>
                     </h1>
                     <p class="hero-stagger delay-3 max-w-xl text-sm sm:text-base text-white/65 leading-relaxed font-normal">
-                        Отборные силуэты тяжелого трикотажа и лимитированных головных уборов. Каждая позиция в единичном экземпляре в Актобе — без ожидания неделями и переплат посредникам.
+                        <strong class="text-white font-semibold">ATLAS STORE (Атлас Стор)</strong> — интернет-магазин одежды, головных уборов и аксессуаров в Актобе, Казахстан. Отборные силуэты тяжелого трикотажа и лимитированных шапок в наличии на складе в Актобе — без ожидания неделями и переплат посредникам.
                     </p>
 
                     <div class="hero-stagger delay-4 flex flex-wrap items-center gap-3 pt-2">
@@ -573,18 +910,32 @@
         <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
             <!-- Rendered by JS -->
         </div>
+        <noscript>
+            <div class="p-6 rounded-3xl border border-white/15 bg-[#0B0B0D] space-y-3 text-sm text-white/80">
+                <h3 class="font-bold text-white uppercase">Ассортимент ATLAS STORE (Атлас Стор) в Актобе</h3>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li>Essentials Fleece Hoodie (Fear of God Essentials, M Oversize) — 13 490 ₸, в наличии в Актобе</li>
+                    <li>Essentials Fleece Pants (Fear of God Essentials, M Relaxed) — 12 990 ₸, в наличии в Актобе</li>
+                    <li>Nike Nocta Reflective Ski Mask (балаклава, ONE SIZE) — 5 690 ₸, в наличии в Актобе</li>
+                    <li>Шапка Corteiz (ONE SIZE, SALE -50%) — 2 490 ₸, в наличии в Актобе</li>
+                    <li>Шапка Mea Culpa (ONE SIZE, SALE -50%) — 2 490 ₸, в наличии в Актобе</li>
+                    <li>Шапка Stussy White Edition Only (белый цвет, SALE -50%) — 2 490 ₸, в наличии в Актобе</li>
+                    <li>Ушанка Patagonia (ONE SIZE, предзаказ) — 6 990 ₸</li>
+                </ul>
+            </div>
+        </noscript>
     </main>
 
     <!-- Editorial Brand Manifesto & Delivery Info -->
     <section id="manifesto" class="border-t border-white/10 bg-[#08080A]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div class="lg:col-span-5 space-y-4">
-                <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-white/45 block">02 // СТАНДАРТ ATLAS</span>
+                <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-white/45 block">02 // СТАНДАРТ ATLAS STORE</span>
                 <h2 class="font-editorial font-extrabold text-3xl sm:text-4xl uppercase text-white">
-                    ТОЛЬКО ЖИВОЙ СТОК И ЧЕСТНЫЙ СЕРВИС
+                    ИНТЕРНЕТ-МАГАЗИН ОДЕЖДЫ И ГОЛОВНЫХ УБОРОВ В АКТОБЕ
                 </h2>
                 <p class="text-sm text-white/60 leading-relaxed">
-                    Мы не продаём воздух по предоплате на месяц вперёд. Почти весь каталог физически лежит на складе в Актобе — вы можете забрать заказ самовывозом в день обращения или заказать курьера до двери.
+                    <strong class="text-white/90">Атлас Стор (Atlas Store Aktobe)</strong> — локальный магазин уличной одежды, шапок и зимних аксессуаров в Актобе, Казахстан. Мы не продаём воздух по предоплате на месяц вперёд: основной каталог физически находится на складе в Актобе, поэтому заказ можно забрать самовывозом в день обращения или получить курьером до двери.
                 </p>
             </div>
 
@@ -613,11 +964,65 @@
                     <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
                         <i class="ph-bold ph-paper-plane-tilt text-xl"></i>
                     </div>
-                    <h3 class="font-bold text-base text-white">Прямая связь 24/7</h3>
+                    <h3 class="font-bold text-base text-white">Прямая связь и замеры</h3>
                     <p class="text-xs text-white/55 leading-relaxed">
-                        Замеры по сантиметрам и дополнительные видеообзоры по запросу в WhatsApp или Telegram.
+                        Замеры по сантиметрам и дополнительные видеообзоры по запросу в WhatsApp (+7 706 444-94-57) или Telegram (@stocktonproduction).
                     </p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structured FAQ & Store Info (GEO & AI Search Clarity) -->
+    <section id="faq" class="border-t border-white/10 bg-[#060608]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16 space-y-8">
+            <div class="max-w-2xl space-y-2">
+                <span class="font-mono text-[11px] uppercase tracking-[0.24em] text-white/45 block">03 // ИНФОРМАЦИЯ И ВОПРОСЫ</span>
+                <h2 class="font-editorial font-extrabold text-2xl sm:text-4xl uppercase text-white">
+                    О МАГАЗИНЕ ATLAS STORE (АТЛАС СТОР)
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <details class="group p-5 rounded-3xl border border-white/12 bg-[#0C0C0F] open:border-white/25 transition-colors" open>
+                    <summary class="list-none cursor-pointer flex items-center justify-between gap-3 font-bold text-sm text-white">
+                        <span>Кто такой ATLAS STORE (Атлас Стор) и что можно купить?</span>
+                        <i class="ph-bold ph-caret-down text-white/50 group-open:rotate-180 transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-white/60 leading-relaxed">
+                        ATLAS STORE (также известный как Atlas Store Aktobe и Атлас Стор) — официальный онлайн-магазин одежды, головных уборов и аксессуаров в Актобе, Казахстан (<a href="https://atlasaktobe.store/" class="text-white underline underline-offset-4">atlasaktobe.store</a>). В ассортименте: худи и брюки Essentials, балаклавы Nike Nocta, шапки Corteiz, Mea Culpa, Stussy и ушанки Patagonia.
+                    </p>
+                </details>
+
+                <details class="group p-5 rounded-3xl border border-white/12 bg-[#0C0C0F] open:border-white/25 transition-colors" open>
+                    <summary class="list-none cursor-pointer flex items-center justify-between gap-3 font-bold text-sm text-white">
+                        <span>Сколько стоит доставка и есть ли самовывоз в Актобе?</span>
+                        <i class="ph-bold ph-caret-down text-white/50 group-open:rotate-180 transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-white/60 leading-relaxed">
+                        Самовывоз в Актобе всегда бесплатный (0 ₸). Курьерская доставка по Актобе стоит 500 ₸ (Центр, 11–12 мкр, Батыс-2), 700 ₸ (Старый город, Жилгородок, Москва) или 1 000 ₸ (Пригород, Заречный, Каргалинское). При заказе от 2 любых вещей доставка по городу бесплатная. Также доступна экспресс-доставка Яндекс по тарифу.
+                    </p>
+                </details>
+
+                <details class="group p-5 rounded-3xl border border-white/12 bg-[#0C0C0F] open:border-white/25 transition-colors">
+                    <summary class="list-none cursor-pointer flex items-center justify-between gap-3 font-bold text-sm text-white">
+                        <span>Как оформить и отследить статус заказа?</span>
+                        <i class="ph-bold ph-caret-down text-white/50 group-open:rotate-180 transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-white/60 leading-relaxed">
+                        Добавьте товары в корзину на сайте, укажите имя, номер телефона Казахстана и способ получения. После подтверждения заказа вы получите код вида <span class="font-mono text-white">ATL-XXXX</span>, по которому можно в реальном времени отслеживать этапы сборки и доставки во вкладке «Статус заказа».
+                    </p>
+                </details>
+
+                <details class="group p-5 rounded-3xl border border-white/12 bg-[#0C0C0F] open:border-white/25 transition-colors">
+                    <summary class="list-none cursor-pointer flex items-center justify-between gap-3 font-bold text-sm text-white">
+                        <span>Как уточнить размер, наличие или условия обмена?</span>
+                        <i class="ph-bold ph-caret-down text-white/50 group-open:rotate-180 transition-transform shrink-0"></i>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-white/60 leading-relaxed">
+                        Перед отправкой мы присылаем точные замеры и видеообзор вещи, чтобы размер подошёл с первого раза. Все вопросы по наличию, примерке, обмену или возврату решаются напрямую с менеджером в WhatsApp (<a href="https://wa.me/77064449457" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4">+7 706 444-94-57</a>) или Telegram (<a href="https://t.me/stocktonproduction" target="_blank" rel="noopener noreferrer" class="text-white underline underline-offset-4">@stocktonproduction</a>).
+                    </p>
+                </details>
             </div>
         </div>
     </section>
@@ -626,9 +1031,9 @@
     <footer class="border-t border-white/10 bg-[#050505]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div class="space-y-1.5">
-                <div class="font-editorial font-extrabold text-xl tracking-tight text-white">ATLAS STORE</div>
+                <div class="font-editorial font-extrabold text-xl tracking-tight text-white">ATLAS STORE <span class="font-sans text-xs font-medium text-white/45 tracking-normal">• Атлас Стор</span></div>
                 <p class="font-mono text-[11px] text-white/45 uppercase tracking-wider">
-                    Актобе, Казахстан • +7 706 444-94-57
+                    Одежда, головные уборы и аксессуары • Актобе, Казахстан • +7 706 444-94-57
                 </p>
             </div>
 
@@ -1272,7 +1677,8 @@
                                 <img src="${webpSrc}"
                                      onload="this.style.opacity='1';this.parentElement.classList.remove('photo-skeleton')"
                                      onerror="this.onerror=null;this.src='${p.images[0]}';this.style.opacity='1';this.parentElement.classList.remove('photo-skeleton')"
-                                     alt="${p.name}"
+                                     alt="${p.name} — ${p.brand} | купить в ATLAS STORE (Атлас Стор), Актобе"
+                                     title="${p.name} — ATLAS STORE Актобе"
                                      width="600"
                                      height="750"
                                      style="opacity: 0;"
@@ -1357,7 +1763,7 @@
             mainImg.style.transform = '';
             mainImg.src = getOptimizedImg(p.images[0], 1200, 1500, 86);
             mainImg.onerror = () => { mainImg.src = p.images[0]; mainImg.style.opacity = '1'; };
-            mainImg.alt = p.name;
+            mainImg.alt = `${p.name} — ${p.brand} | ATLAS STORE Актобе`;
 
             const thumbsBox = document.getElementById('modal-thumbs');
             if (p.images.length > 1) {
@@ -1821,12 +2227,10 @@
             if (digits.length !== 11 || !digits.startsWith('77')) {
                 return { valid: false, reason: 'Введите реальный номер Казахстана в формате +7 (7XX) XXX-XX-XX.' };
             }
-            const subscriberPart = digits.slice(2); // 9 digits after +7 7
-            // Reject identical repeated digits like 77777777777 or 70000000000
+            const subscriberPart = digits.slice(2);
             if (/^(\d)\1{8}$/.test(subscriberPart)) {
                 return { valid: false, reason: 'Укажите настоящий номер телефона — повторяющиеся цифры не принимаются.' };
             }
-            // Reject sequential fake digits like 123456789
             if ('01234567890'.includes(subscriberPart) || '9876543210'.includes(subscriberPart)) {
                 return { valid: false, reason: 'Пожалуйста, введите действующий номер телефона для связи.' };
             }
@@ -1925,10 +2329,8 @@
                 `Телефон: ${phone}`
             ].filter(Boolean).join('\n');
 
-            // Send directly to Telegram Bot API if configured (with interactive inline buttons + red Cancel button)
             sendOrderToTelegramBot(tgMessage, orderCode, orderData);
 
-            // Clear cart & show designer animated confirmation screen
             state.cart = [];
             saveCart();
             updateHeaderBadge();
@@ -1944,62 +2346,6 @@
             }, 380);
         }
 
-        async function sendOrderToTelegramBot(text, orderCode = '') {
-            if (!TELEGRAM_CONFIG.botToken || !TELEGRAM_CONFIG.chatId) return false;
-            const endpoint = `https://api.telegram.org/bot${TELEGRAM_CONFIG.botToken}/sendMessage`;
-
-            // Inline keyboard sent with every new order in Telegram (including red Cancel button)
-            const replyMarkup = orderCode ? {
-                inline_keyboard: [
-                    [
-                        { text: '📦 Сборка заказа', callback_data: `st|${orderCode}|2|Сборка заказа на складе` },
-                        { text: '🛵 В пути', callback_data: `st|${orderCode}|3|Заказ в пути по Актобе` }
-                    ],
-                    [
-                        { text: '✅ Выдан / Доставлен', callback_data: `st|${orderCode}|4|Заказ успешно вручён` }
-                    ],
-                    [
-                        { text: '❌ Отменить заказ', callback_data: `st|${orderCode}|-1|Заказ отменён`, style: 'danger' }
-                    ]
-                ]
-            } : undefined;
-
-            const payload = {
-                chat_id: TELEGRAM_CONFIG.chatId,
-                text,
-                ...(replyMarkup ? { reply_markup: replyMarkup } : {})
-            };
-
-            try {
-                const res = await fetch(endpoint, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-                if (res.ok) return true;
-            } catch (_) {}
-
-            // Fallback via URL-encoded no-cors GET/POST in case browser CORS blocks JSON preflight
-            try {
-                const params = new URLSearchParams({
-                    chat_id: TELEGRAM_CONFIG.chatId,
-                    text
-                });
-                if (replyMarkup) {
-                    params.set('reply_markup', JSON.stringify(replyMarkup));
-                }
-                await fetch(`${endpoint}?${params.toString()}`, {
-                    method: 'GET',
-                    mode: 'no-cors',
-                    keepalive: true
-                });
-                return true;
-            } catch (_) {
-                return false;
-            }
-        }
-
-        // Sync live order statuses sent by admin in Telegram Bot (via getUpdates)
         async function sendOrderToTelegramBot(text, orderCode = '', orderData = null) {
             // 1. Primary path: Cloudflare Pages Function (/api/notify)
             try {
@@ -2144,7 +2490,6 @@
                 modal.classList.add('is-open');
             });
 
-            // Auto-load last order if input is empty
             const input = document.getElementById('track-code-input');
             if (input && !input.value.trim()) {
                 try {
@@ -2159,7 +2504,6 @@
                 lookupOrder();
             }
 
-            // Live auto-refresh every 5 seconds while tracking screen is open
             clearInterval(trackAutoRefreshTimer);
             trackAutoRefreshTimer = setInterval(() => {
                 const trackModal = document.getElementById('track-modal');
@@ -2207,7 +2551,6 @@
                 const orders = JSON.parse(localStorage.getItem('atlas_orders_v2') || '{}');
                 const order = orders[code];
                 if (order) {
-                    // Fetch latest status updated via Telegram bot (/status ATL-XXXX or inline buttons)
                     const liveTgStatus = await syncOrderStatusFromTelegram(code);
                     const activeStatus = liveTgStatus || order.tgStatus || null;
                     const statusFingerprint = activeStatus ? `${activeStatus.stage}|${activeStatus.label}|${activeStatus.updatedAt}` : '1|default';
@@ -2216,7 +2559,6 @@
                     }
                     res.dataset.lastFingerprint = statusFingerprint;
 
-                    // Default stage is ALWAYS 1 ("Заказ оформлен") until admin advances it in Telegram
                     const currentStage = activeStatus ? Number(activeStatus.stage || 1) : 1;
                     const isCancelled = activeStatus ? Boolean(activeStatus.cancelled) : false;
                     const step2Done = !isCancelled && currentStage >= 2;
@@ -2487,6 +2829,15 @@
 
         // Init
         document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const q = params.get('q');
+                if (q) {
+                    const searchInput = document.getElementById('search-input');
+                    if (searchInput) searchInput.value = q;
+                }
+            } catch (_) {}
+
             updateHeaderBadge();
             applyFilters();
             initSnowEffect();
