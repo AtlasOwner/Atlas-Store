@@ -1,0 +1,35 @@
+# ATLAS STORE (Атлас Стор) — https://atlasaktobe.store/
+# Разрешаем полную индексацию витрины для Google, Яндекса и AI-поисковиков
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /functions/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Yandex
+Allow: /
+Disallow: /api/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&fbclid&gclid&yclid /
+
+# AI Search Crawlers (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Host: https://atlasaktobe.store
+Sitemap: https://atlasaktobe.store/sitemap.xml
